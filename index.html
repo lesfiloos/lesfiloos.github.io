@@ -69,10 +69,10 @@
       box-shadow: 2px 2px 0 var(--texte);
     }
 
-    /* Bannière principale */
+    /* Bannière principale illustrée */
     .hero {
       text-align: center;
-      padding: 65px 20px;
+      padding: 60px 20px 55px;
       background: radial-gradient(circle at top, #FFF3C4 0%, #FFFDF7 75%);
       border-bottom: 3px solid var(--texte);
     }
@@ -103,6 +103,26 @@
       justify-content: center;
       gap: 16px;
       flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+    .hero-mascottes {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero-mascottes img {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 0 rgba(30, 30, 36, 0.12));
+      transition: transform 0.2s;
+    }
+    .hero-mascottes img:hover {
+      transform: translateY(-8px) scale(1.05);
     }
     .btn {
       display: inline-block;
@@ -185,11 +205,11 @@
     }
     .carte-creature a:hover { text-decoration: underline; }
 
-    /* Grille Affiches & Cahiers */
+    /* Grille Affiches & Cahiers (affichage entier sans coupure) */
     .grille-produits {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
     }
     .carte-produit {
       background: var(--carte);
@@ -200,19 +220,35 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s;
     }
-    .carte-produit img {
+    .carte-produit:hover {
+      transform: translateY(-5px);
+    }
+    .cadre-visuel {
       width: 100%;
-      height: 290px;
-      object-fit: cover;
+      height: 360px;
+      background: #FFFDF7;
       border-bottom: 3px solid var(--texte);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cadre-visuel img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
       display: block;
     }
     .carte-produit-corps {
       padding: 22px;
     }
     .carte-produit h3 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       margin-bottom: 8px;
     }
     .carte-produit p {
@@ -224,6 +260,7 @@
       font-weight: 700;
       color: var(--violet);
       text-decoration: none;
+      font-size: 1.05rem;
     }
     .lien-produit:hover { text-decoration: underline; }
 
@@ -283,6 +320,12 @@
       <a href="boutique.html" class="btn btn-orange">Découvrir la Boutique</a>
       <a href="#creatures" class="btn btn-jaune">Voir les Créatures</a>
     </div>
+    <div class="hero-mascottes">
+      <img src="frite.png" alt="Frite Les FILOOS">
+      <img src="magicien.png" alt="Magicien Les FILOOS">
+      <img src="abeille_aplat_5000.png" alt="Abeille Les FILOOS">
+      <img src="sous_marin_aplat_5000.png" alt="Sous-Marin Les FILOOS">
+    </div>
   </section>
 
   <!-- GALERIE DES CRÉATURES -->
@@ -309,35 +352,3 @@
       <div class="carte-creature">
         <img src="crabe_aplat_5000.png" alt="Le Crabe Les FILOOS">
         <h3>Le Crabe</h3>
-        <a href="boutique.html">Voir en boutique →</a>
-      </div>
-      <div class="carte-creature">
-        <img src="bonhomme_neige_aplat_5000.png" alt="Le Bonhomme de neige Les FILOOS">
-        <h3>Bonhomme de neige</h3>
-        <a href="boutique.html">Voir en boutique →</a>
-      </div>
-      <div class="carte-creature">
-        <img src="poireau_aplat_5000.png" alt="Le Poireau Les FILOOS">
-        <h3>Le Poireau</h3>
-        <a href="boutique.html">Voir en boutique →</a>
-      </div>
-      <div class="carte-creature">
-        <img src="renne_aplat_5000.png" alt="Le Renne Les FILOOS">
-        <h3>Le Renne</h3>
-        <a href="boutique.html">Voir en boutique →</a>
-      </div>
-      <div class="carte-creature">
-        <img src="sous_marin_aplat_5000.png" alt="Le Sous-Marin Les FILOOS">
-        <h3>Le Sous-Marin</h3>
-        <a href="boutique.html">Voir en boutique →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- AFFICHES & DÉCORATION MURALE -->
-  <section id="affiches" class="fond-alterne">
-    <div class="conteneur">
-      <h2 class="titre-section">Affiches &amp; Avis de recherche</h2>
-      <p class="sous-titre-section">Pour décorer une chambre, un bureau ou une cuisine avec humour.</p>
-
-      <div class="grille-produits">
