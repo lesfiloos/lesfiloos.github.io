@@ -3,10 +3,341 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Les FILOOS — Créatures rigolotes, Livres, Cahiers & Boutique</title>
-  <!-- Structure HTML complète incluant header, section hero, galeries créatures, affiches, cahiers, jeu de cartes et footer -->
+  <title>Les FILOOS — Créatures rigolotes, Livres, Cahiers &amp; Boutique</title>
+  <meta name="description" content="Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France. Découvrez les créatures, affiches Wanted, cahiers, jeu de cartes et la boutique officielle Les FILOOS.">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --jaune: #FFD13B;
+      --orange: #FF8C1A;
+      --violet: #6C4AB6;
+      --bleu: #3B82F6;
+      --fond: #FFFDF7;
+      --texte: #1E1E24;
+      --carte: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+    /* Navigation */
+    header {
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--texte);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo-lien img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--texte);
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 25px;
+      transition: 0.2s;
+    }
+    nav a:hover, nav a.actif {
+      background: var(--jaune);
+    }
+    nav a.btn-nav-boutique {
+      background: var(--orange);
+      color: #FFFFFF;
+      border: 2px solid var(--texte);
+      box-shadow: 2px 2px 0 var(--texte);
+    }
+
+    /* Bannière principale */
+    .hero {
+      text-align: center;
+      padding: 65px 20px;
+      background: radial-gradient(circle at top, #FFF3C4 0%, #FFFDF7 75%);
+      border-bottom: 3px solid var(--texte);
+    }
+    .badge-france {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 2px solid var(--texte);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      box-shadow: 2px 2px 0 var(--texte);
+    }
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: #444;
+    }
+    .hero-boutons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 3px solid var(--texte);
+      box-shadow: 4px 4px 0 var(--texte);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--texte);
+    }
+    .btn-jaune { background: var(--jaune); color: var(--texte); }
+    .btn-violet { background: var(--violet); color: #FFFFFF; }
+    .btn-orange { background: var(--orange); color: #FFFFFF; }
+
+    /* Conteneurs & Titres */
+    .conteneur {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+    .fond-alterne {
+      background: #FFF9E6;
+      border-top: 3px solid var(--texte);
+      border-bottom: 3px solid var(--texte);
+    }
+    .titre-section {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+    .sous-titre-section {
+      text-align: center;
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 45px;
+      font-size: 1.1rem;
+    }
+
+    /* Grille Créatures */
+    .grille-creatures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .carte-creature {
+      background: var(--carte);
+      border: 3px solid var(--texte);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 5px 5px 0 var(--texte);
+      transition: transform 0.2s;
+    }
+    .carte-creature:hover {
+      transform: translateY(-5px);
+    }
+    .carte-creature img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .carte-creature h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+    .carte-creature a {
+      display: inline-block;
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--orange);
+      text-decoration: none;
+    }
+    .carte-creature a:hover { text-decoration: underline; }
+
+    /* Grille Affiches & Cahiers */
+    .grille-produits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .carte-produit {
+      background: var(--carte);
+      border: 3px solid var(--texte);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--texte);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .carte-produit img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-bottom: 3px solid var(--texte);
+      display: block;
+    }
+    .carte-produit-corps {
+      padding: 22px;
+    }
+    .carte-produit h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    .carte-produit p {
+      font-size: 0.98rem;
+      color: #4A4A55;
+      margin-bottom: 16px;
+    }
+    .lien-produit {
+      font-weight: 700;
+      color: var(--violet);
+      text-decoration: none;
+    }
+    .lien-produit:hover { text-decoration: underline; }
+
+    /* Bandeau Jeu de cartes */
+    .bandeau-jeu {
+      background: var(--violet);
+      color: #FFFFFF;
+      border-top: 3px solid var(--texte);
+      border-bottom: 3px solid var(--texte);
+      padding: 65px 20px;
+      text-align: center;
+    }
+    .bandeau-jeu h2 {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+    }
+    .bandeau-jeu p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-size: 1.15rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--texte);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer p { margin-bottom: 10px; opacity: 0.9; }
+    footer a { color: var(--jaune); text-decoration: none; margin: 0 10px; }
+  </style>
 </head>
 <body>
-  <!-- Contenu de la page index.html (structure de base prête pour GitHub Pages) -->
-</body>
-</html>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <a href="index.html" class="logo-lien">
+      <img src="logo.png" alt="Les FILOOS">
+    </a>
+    <nav>
+      <a href="index.html" class="actif">Accueil</a>
+      <a href="#creatures">Les Créatures</a>
+      <a href="#affiches">Affiches Wanted</a>
+      <a href="#cahiers">Cahiers &amp; Livres</a>
+      <a href="#jeu">Jeu de cartes</a>
+      <a href="boutique.html" class="btn-nav-boutique">Boutique</a>
+    </nav>
+  </header>
+
+  <!-- BANNIÈRE PRINCIPALE -->
+  <section class="hero">
+    <span class="badge-france">🇫🇷 Imaginé et dessiné en France</span>
+    <h1>Bienvenue dans l'univers des FILOOS !</h1>
+    <p>Des petites créatures rigolotes aux grands yeux, pleines d'humour et de bonne humeur, à retrouver en vêtements, tabliers, affiches, cahiers, livres et jeu de cartes.</p>
+    <div class="hero-boutons">
+      <a href="boutique.html" class="btn btn-orange">Découvrir la Boutique</a>
+      <a href="#creatures" class="btn btn-jaune">Voir les Créatures</a>
+    </div>
+  </section>
+
+  <!-- GALERIE DES CRÉATURES -->
+  <section id="creatures" class="conteneur">
+    <h2 class="titre-section">La famille des FILOOS</h2>
+    <p class="sous-titre-section">Retrouvez nos créatures détourées sur t-shirts, tabliers, mugs, stickers et magnets !</p>
+
+    <div class="grille-creatures">
+      <div class="carte-creature">
+        <img src="frite.png" alt="La Frite Les FILOOS">
+        <h3>La Frite</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="abeille_aplat_5000.png" alt="L'Abeille Les FILOOS">
+        <h3>L'Abeille</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="magicien.png" alt="Le Magicien Les FILOOS">
+        <h3>Le Magicien</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="crabe_aplat_5000.png" alt="Le Crabe Les FILOOS">
+        <h3>Le Crabe</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="bonhomme_neige_aplat_5000.png" alt="Le Bonhomme de neige Les FILOOS">
+        <h3>Bonhomme de neige</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="poireau_aplat_5000.png" alt="Le Poireau Les FILOOS">
+        <h3>Le Poireau</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="renne_aplat_5000.png" alt="Le Renne Les FILOOS">
+        <h3>Le Renne</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+      <div class="carte-creature">
+        <img src="sous_marin_aplat_5000.png" alt="Le Sous-Marin Les FILOOS">
+        <h3>Le Sous-Marin</h3>
+        <a href="boutique.html">Voir en boutique →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFICHES & DÉCORATION MURALE -->
+  <section id="affiches" class="fond-alterne">
+    <div class="conteneur">
+      <h2 class="titre-section">Affiches &amp; Avis de recherche</h2>
+      <p class="sous-titre-section">Pour décorer une chambre, un bureau ou une cuisine avec humour.</p>
+
+      <div class="grille-produits">
