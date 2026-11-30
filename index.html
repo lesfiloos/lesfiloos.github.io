@@ -719,3 +719,734 @@
       background-color: rgba(255, 255, 255, 0.14);
       border: 2px solid var(--white);
       border-radius: var(--radius-pill);
+      padding: 7px 15px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .cardgame-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 260px;
+    }
+
+    .playing-card-mock {
+      width: 165px;
+      height: 230px;
+      background-color: var(--bg-cream);
+      border: var(--border-thick);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .playing-card-mock.card-back {
+      background-color: var(--yellow);
+      transform: rotate(-10deg) translateX(20px);
+      z-index: 1;
+    }
+
+    .playing-card-mock.card-front {
+      transform: rotate(7deg) translateX(-15px);
+      z-index: 2;
+    }
+
+    .playing-card-mock img {
+      max-height: 135px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .playing-card-label {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1rem;
+      background-color: var(--orange);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 12px;
+    }
+
+    /* ==========================================================================
+       SECTION BOUTIQUES & FOOTER
+       ========================================================================== */
+    .shops-section {
+      padding: 0 0 85px;
+    }
+
+    .shops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .shop-box {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .shop-box.spreadshop-box {
+      background-color: #FFF4D2;
+    }
+
+    .shop-box h3 {
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .shop-box p {
+      font-weight: 700;
+      color: #464655;
+    }
+
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      border-top: var(--border-thick);
+      padding: 54px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand img {
+      height: 52px;
+      width: auto;
+      margin-bottom: 14px;
+      background-color: var(--white);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-brand p {
+      color: #D6D6E0;
+      max-width: 360px;
+      font-weight: 600;
+    }
+
+    .footer-col h4 {
+      color: var(--yellow);
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: #EAEAF2;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      border-top: 2px solid rgba(255, 255, 255, 0.14);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #B8B8C7;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (TABLETTES & MOBILES)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .creatures-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .wanted-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cardgame-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .game-perks {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-cream);
+        border-bottom: var(--border-thick);
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 16px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-cta {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+
+      .books-grid,
+      .shops-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cardgame-banner {
+        padding: 34px 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .creatures-grid,
+      .wanted-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stage {
+        padding: 18px;
+        min-height: 340px;
+      }
+
+      .hero-mascot-card {
+        height: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BARRE DE NAVIGATION
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#accueil" class="brand-logo" aria-label="Accueil Les FILOOS">
+        <img src="logo.png" alt="Logo officiel Les FILOOS™" />
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#accueil" class="nav-link">Accueil</a></li>
+          <li><a href="#creatures" class="nav-link">Les Créatures</a></li>
+          <li><a href="#wanted" class="nav-link">Affiches Wanted</a></li>
+          <li><a href="#livres" class="nav-link">Cahiers &amp; Livres</a></li>
+          <li><a href="#jeu-de-cartes" class="nav-link">Jeu de cartes</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="boutique.html" class="btn btn-orange nav-cta">Boutique 🛍️</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         BANNIÈRE D'ACCUEIL (HERO)
+         ====================================================================== -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="france-badge">
+            <span>🇫🇷 Imaginé et dessiné en France</span>
+          </div>
+
+          <h1 class="hero-title">
+            Bienvenue chez <span class="highlight-yellow">Les FILOOS™</span> !
+          </h1>
+
+          <p class="hero-desc">
+            Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France.
+            Découvre leur univers coloré à travers nos t-shirts, affiches Wanted, livres de coloriage
+            et notre jeu de cartes gratuit !
+          </p>
+
+          <div class="hero-buttons">
+            <a href="boutique.html" class="btn btn-orange">
+              Explorer la boutique →
+            </a>
+            <a href="#creatures" class="btn btn-yellow">
+              Rencontrer les créatures 👀
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 créatures vedettes qui flottent doucement -->
+        <div class="hero-stage" aria-label="Créatures vedettes Les FILOOS">
+          <div class="hero-mascot-card">
+            <img src="frite.png" alt="Filoo Frite" />
+          </div>
+          <div class="hero-mascot-card">
+            <img src="magicien.png" alt="Filoo Magicien" />
+          </div>
+          <div class="hero-mascot-card">
+            <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
+          </div>
+          <div class="hero-mascot-card">
+            <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION LES CRÉATURES (GRILLE DES 8 PERSONNAGES)
+         ====================================================================== -->
+    <section id="creatures" class="creatures-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">La bande des Filoos</span>
+          <h2 class="section-title">Les Créatures Vedettes</h2>
+          <p class="section-subtitle">
+            Chaque Filoo a sa bouille rigolote, sa ficelle et son caractère bien trempé.
+            Retrouve-les sur nos vêtements, mugs et accessoires !
+          </p>
+        </div>
+
+        <div class="creatures-grid">
+          <!-- 1. Frite -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="frite.png" alt="Filoo Frite" />
+            </div>
+            <h3 class="creature-name">Filoo Frite</h3>
+            <p class="creature-tag">Croustillant et toujours prêt pour la fête !</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 2. Abeille -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
+            </div>
+            <h3 class="creature-name">Filoo Abeille</h3>
+            <p class="creature-tag">Bzzz ! Toujours à fond pour récolter la bonne humeur.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 3. Magicien -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="magicien.png" alt="Filoo Magicien" />
+            </div>
+            <h3 class="creature-name">Filoo Magicien</h3>
+            <p class="creature-tag">Abracadabra ! Spécialiste des tours farfelus.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 4. Crabe -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="crabe_aplat_5000.png" alt="Filoo Crabe" />
+            </div>
+            <h3 class="creature-name">Filoo Crabe</h3>
+            <p class="creature-tag">Il marche de travers mais garde toujours le sourire.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 5. Bonhomme de neige -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="bonhomme_neige_aplat_5000.png" alt="Filoo Bonhomme de neige" />
+            </div>
+            <h3 class="creature-name">Filoo Neige</h3>
+            <p class="creature-tag">Frais comme un gardon, même au milieu de l'été.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 6. Poireau -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="poireau_aplat_5000.png" alt="Filoo Poireau" />
+            </div>
+            <h3 class="creature-name">Filoo Poireau</h3>
+            <p class="creature-tag">La star vitaminée du potager des Filoos.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 7. Renne -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="renne_aplat_5000.png" alt="Filoo Renne" />
+            </div>
+            <h3 class="creature-name">Filoo Renne</h3>
+            <p class="creature-tag">Toujours partant pour livrer des cadeaux rigolos.</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+
+          <!-- 8. Sous-marin -->
+          <article class="creature-card">
+            <div class="creature-img-box">
+              <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
+            </div>
+            <h3 class="creature-name">Filoo Sous-marin</h3>
+            <p class="creature-tag">Cap sur les profondeurs avec son périscope grand ouvert !</p>
+            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION AFFICHES & AVIS DE RECHERCHE (WANTED)
+         ====================================================================== -->
+    <section id="wanted" class="wanted-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Déco &amp; Posters</span>
+          <h2 class="section-title">Affiches &amp; Avis de Recherche</h2>
+          <p class="section-subtitle">
+            Des posters pleins d'humour pour décorer une chambre d'enfant, un bureau ou un salon.
+            Disponibles en tirages haute qualité sur notre boutique Redbubble !
+          </p>
+        </div>
+
+        <div class="wanted-grid">
+          <!-- Affiche 1 : Magicien -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="magicien_mockup.jpg" alt="Affiche Filoo Magicien" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Affiche Magicien</h3>
+              <span class="wanted-badge">Édition BD</span>
+            </div>
+          </article>
+
+          <!-- Affiche 2 : Wanted Frite -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="wanted_frite_redbubble.jpg" alt="Avis de recherche Wanted Filoo Frite" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Wanted : Frite</h3>
+              <span class="wanted-badge">Avis de recherche</span>
+            </div>
+          </article>
+
+          <!-- Affiche 3 : Wanted Abeille -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="wanted_abeille_redbubble.jpg" alt="Avis de recherche Wanted Filoo Abeille" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Wanted : Abeille</h3>
+              <span class="wanted-badge">Avis de recherche</span>
+            </div>
+          </article>
+
+          <!-- Affiche 4 : Wanted Crabe -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="wanted_crabe_redbubble.jpg" alt="Avis de recherche Wanted Filoo Crabe" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Wanted : Crabe</h3>
+              <span class="wanted-badge">Avis de recherche</span>
+            </div>
+          </article>
+
+          <!-- Affiche 5 : Wanted Lion -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="wanted_lion_redbubble.jpg" alt="Avis de recherche Wanted Filoo Lion" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Wanted : Lion</h3>
+              <span class="wanted-badge">Avis de recherche</span>
+            </div>
+          </article>
+
+          <!-- Affiche 6 : Wanted Sous-marin -->
+          <article class="wanted-card">
+            <div class="poster-frame">
+              <img src="wanted_sousmarin_redbubble.jpg" alt="Avis de recherche Wanted Filoo Sous-marin" />
+            </div>
+            <div class="wanted-info">
+              <h3 class="wanted-title">Wanted : Sous-marin</h3>
+              <span class="wanted-badge">Avis de recherche</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION CAHIERS & LIVRES
+         ====================================================================== -->
+    <section id="livres" class="books-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Éditions &amp; Papeterie</span>
+          <h2 class="section-title">Cahiers &amp; Livres Les FILOOS™</h2>
+          <p class="section-subtitle">
+            Pour colorier, dessiner, inventer des noms aux créatures ou noter ses meilleures recettes
+            en famille !
+          </p>
+        </div>
+
+        <div class="books-grid">
+          <!-- Livre 1 : Cahier Citrouille Automne & Coloriages -->
+          <article class="book-card">
+            <div>
+              <div class="book-cover-wrapper">
+                <img src="cahier_citrouille_automne.png" alt="Couverture Cahier Citrouille Automne Les FILOOS" />
+              </div>
+              <h3>Cahiers &amp; Livres de Coloriage</h3>
+              <p>
+                Des dessins aux contours épais et accessibles, spécialement pensés pour les petites
+                mains dès 3 ans. Les créatures n'ont pas de nom imposé : à chaque enfant d'inventer le sien !
+              </p>
+              <ul class="book-features">
+                <li>🖍️ Grands dessins faciles à colorier (une seule face)</li>
+                <li>🎃 Éditions saisonnières (Automne, Noël) &amp; classiques</li>
+                <li>✨ Développe la motricité fine et l'imagination</li>
+              </ul>
+            </div>
+            <a href="boutique.html" class="btn btn-orange">Découvrir nos éditions →</a>
+          </article>
+
+          <!-- Livre 2 : Carnet "Mes recettes à croquer" -->
+          <article class="book-card">
+            <div>
+              <div class="book-cover-wrapper">
+                <div class="recipe-notebook-visual">
+                  <img src="frite.png" alt="Mascotte Filoo Frite du carnet de recettes" />
+                  <div class="recipe-notebook-title">Mes recettes à croquer</div>
+                  <div class="fries-rating-pill">
+                    Noté de 1 à 5 frites : 🍟🍟🍟🍟🍟
+                  </div>
+                </div>
+              </div>
+              <h3>Carnet « Mes recettes à croquer »</h3>
+              <p>
+                Le carnet de cuisine ludique à remplir soi-même ! Note tes plats préférés, tes secrets
+                de chef et attribue-leur une note gourmande de 1 à 5 frites avec Filoo Frite.
+              </p>
+              <ul class="book-features">
+                <li>🍟 Système exclusif de notation de 1 à 5 frites</li>
+                <li>📖 Fiches recettes claires : ingrédients, étapes &amp; astuces</li>
+                <li>🎁 Idée cadeau originale pour petits et grands gourmands</li>
+              </ul>
+            </div>
+            <a href="boutique.html" class="btn btn-yellow">Voir dans la boutique →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BANDEAU JEU DE CARTES EN LIGNE GRATUIT (FOND VIOLET)
+         ====================================================================== -->
+    <section id="jeu-de-cartes" class="cardgame-section">
+      <div class="container">
+        <div class="cardgame-banner">
+          <div>
+            <span class="cardgame-badge">🃏 Jeu en ligne 100 % gratuit</span>
+            <h2>Le Jeu de Cartes des FILOOS™</h2>
+            <p>
+              Affronte l'ordinateur (3 niveaux de difficulté) ou défie tes amis à distance grâce à un
+              simple code secret ! Un jeu de cartes rapide, stratégique et plein de rebondissements.
+            </p>
+
+            <div class="game-perks">
+              <span class="game-perk">🤖 Solo contre l'ordi</span>
+              <span class="game-perk">🔑 Duel entre amis avec code secret</span>
+              <span class="game-perk">🚫 Zéro pub &amp; zéro compte requis</span>
+            </div>
+
+            <a href="https://lesfiloos.itch.io/les-filoos" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+              Jouer gratuitement maintenant ▶
+            </a>
+          </div>
+
+          <div class="cardgame-visual" aria-hidden="true">
+            <div class="playing-card-mock card-back">
+              <img src="magicien.png" alt="" />
+              <span class="playing-card-label">FILOOS</span>
+            </div>
+            <div class="playing-card-mock card-front">
+              <img src="frite.png" alt="" />
+              <span class="playing-card-label">ACTION !</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BOUTIQUES OFFICIELLES
+         ====================================================================== -->
+    <section id="boutiques" class="shops-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Boutiques Officielles</span>
+          <h2 class="section-title">Où adopter tes FILOOS ?</h2>
+          <p class="section-subtitle">
+            Choisis ta boutique préférée selon tes envies : vêtements et accessoires sur Spreadshop ou
+            affiches, stickers et papeterie sur Redbubble.
+          </p>
+        </div>
+
+        <div class="shops-grid">
+          <div class="shop-box spreadshop-box">
+            <div>
+              <h3>👕 Boutique Vêtements &amp; Accessoires</h3>
+              <p>
+                Retrouve notre sélection officielle sur notre boutique intégrée et sur Spreadshop
+                (<strong>lesfiloos.myspreadshop.fr</strong>) : t-shirts enfants et adultes, sweats,
+                tote-bags, mugs et gourdes.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="boutique.html" class="btn btn-orange">Ouvrir la boutique →</a>
+              <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-white">
+                Spreadshop direct ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="shop-box">
+            <div>
+              <h3>🖼️ Boutique Affiches Wanted &amp; Stickers</h3>
+              <p>
+                Retrouve tous nos avis de recherche Wanted, posters encadrés, autocollants vinyle,
+                coques et carnets sur notre boutique officielle Redbubble.
+              </p>
+            </div>
+            <div>
+              <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">
+                Visiter la boutique Redbubble ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIED DE PAGE (FOOTER)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Logo Les FILOOS™" />
+          <p>
+            Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France 🇫🇷.
+            Vêtements, affiches Wanted, livres de coloriage et jeu de cartes gratuit.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#creatures">Les Créatures</a></li>
+            <li><a href="#wanted">Affiches Wanted</a></li>
+            <li><a href="#livres">Cahiers &amp; Livres</a></li>
+            <li><a href="#jeu-de-cartes">Jeu de cartes gratuit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Nos Boutiques</h4>
+          <ul class="footer-links">
+            <li><a href="boutique.html">Boutique officielle (boutique.html)</a></li>
+            <li><a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer">Spreadshop (lesfiloos.myspreadshop.fr)</a></li>
+            <li><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer">Boutique Redbubble</a></li>
+            <li><a href="https://lesfiloos.itch.io/les-filoos" target="_blank" rel="noopener noreferrer">Jeu en ligne sur itch.io</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Les FILOOS™ — Tous droits réservés.</span>
+        <span>Imaginé et dessiné avec ❤️ en France</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script léger uniquement pour le menu mobile -->
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', isOpen);
+      mobileToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('is-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.textContent = '☰';
+      });
+    });
+  </script>
+</body>
+</html>
