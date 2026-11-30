@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Officielle — Les FILOOS</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --jaune: #FFD13B;
+      --orange: #FF8C1A;
+      --violet: #6C4AB6;
+      --fond: #FFFDF7;
+      --texte: #1E1E24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    h1, h2, .logo-texte { font-family: 'Fredoka', sans-serif; }
+
+    /* Navigation identique à l'accueil */
+    header {
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--texte);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo-texte {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--texte);
+      text-decoration: none;
+      background: var(--jaune);
+      padding: 5px 16px;
+      border: 3px solid var(--texte);
+      border-radius: 50px;
+      box-shadow: 3px 3px 0 var(--texte);
+    }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--texte);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 25px;
+    }
+    nav a.btn-nav-boutique {
+      background: var(--orange);
+      color: #fff;
+      border: 2px solid var(--texte);
+      box-shadow: 2px 2px 0 var(--texte);
+    }
+
+    .entete-boutique {
+      text-align: center;
+      padding: 40px 20px 25px;
+      background: #FFF3C4;
+      border-bottom: 3px solid var(--texte);
+    }
+    .entete-boutique h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .zone-shop {
+      max-width: 1250px;
+      margin: 30px auto;
+      padding: 0 20px;
+      min-height: 600px;
+    }
+    .encart-secours {
+      text-align: center;
+      background: #FFFFFF;
+      border: 3px solid var(--texte);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 45px auto;
+      max-width: 750px;
+      box-shadow: 5px 5px 0 var(--texte);
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 12px 6px 0;
+      font-family: 'Fredoka', sans-serif;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 3px solid var(--texte);
+      box-shadow: 3px 3px 0 var(--texte);
+    }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-violet { background: var(--violet); color: #fff; }
+
+    footer {
+      background: var(--texte);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 50px;
+    }
+    footer a { color: var(--jaune); text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo-texte">Les FILOOS</a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html" class="btn-nav-boutique">Boutique</a>
+      <a href="index.html#creations">Livres & Cahiers</a>
+      <a href="index.html#jeu">Jeu de cartes</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="entete-boutique">
+    <h1>La Boutique Officielle des FILOOS</h1>
+    <p>T-shirts, tabliers, mugs, stickers et accessoires imprimés à la demande.</p>
+  </section>
+
+  <!-- VOTRE BOUTIQUE SPREADSHOP INTÉGRÉE -->
+  <main class="zone-shop">
+    <div id="myShop">
+      <a href="https://lesfiloos.myspreadshop.fr">lesfiloos</a>
+    </div>
+
+    <script>
+      var spread_shop_config = {
+        shopName: 'lesfiloos',
+        locale: 'fr_FR',
+        prefix: 'https://lesfiloos.myspreadshop.fr',
+        baseId: 'myShop'
+      };
+    </script>
+
+    <script type="text/javascript"
+            src="https://lesfiloos.myspreadshop.fr/shopfiles/shopclient/shopclient.nocache.js">
+    </script>
+
+    <!-- Lien complémentaire vers Redbubble -->
+    <div class="encart-secours">
+      <h2>Vous cherchez nos cahiers à spirales ou posters ?</h2>
+      <p>Retrouvez également nos collections papeterie et décoration murale sur notre boutique Redbubble :</p>
+      <a href="https://redbubble.com" target="_blank" class="btn btn-violet">Visiter notre boutique Redbubble</a>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Les FILOOS™ · 2026</strong> — Créatures dessinées en France</p>
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>
