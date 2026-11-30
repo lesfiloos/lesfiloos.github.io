@@ -2,18 +2,313 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Les FILOOS - Univers & Créations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les FILOOS — Créatures rigolotes, Livres, Cahiers & Boutique</title>
+  <meta name="description" content="Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France. Découvrez les livres, cahiers, jeu de cartes et la boutique officielle Les FILOOS.">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; background: #fff9e6; color: #222; padding: 50px 20px; }
-    h1 { font-size: 3em; margin-bottom: 10px; }
-    p { font-size: 1.2em; max-width: 600px; margin: 0 auto 30px; }
-    .btn { display: inline-block; padding: 15px 25px; margin: 10px; background: #ff9900; color: #fff; text-decoration: none; border-radius: 30px; font-weight: bold; }
+    :root {
+      --jaune: #FFD13B;
+      --orange: #FF8C1A;
+      --violet: #6C4AB6;
+      --bleu: #3B82F6;
+      --fond: #FFFDF7;
+      --texte: #1E1E24;
+      --carte: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .logo-texte {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Navigation */
+    header {
+      background: #FFFFFF;
+      border-bottom: 3px solid var(--texte);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo-texte {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--texte);
+      text-decoration: none;
+      background: var(--jaune);
+      padding: 5px 16px;
+      border: 3px solid var(--texte);
+      border-radius: 50px;
+      box-shadow: 3px 3px 0 var(--texte);
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--texte);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: 0.2s;
+    }
+    nav a:hover, nav a.actif {
+      background: var(--jaune);
+    }
+    nav a.btn-nav-boutique {
+      background: var(--orange);
+      color: #fff;
+      border: 2px solid var(--texte);
+      box-shadow: 2px 2px 0 var(--texte);
+    }
+
+    /* Bannière principale (Hero) */
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: radial-gradient(circle at top, #FFF3C4 0%, #FFFDF7 75%);
+      border-bottom: 3px solid var(--texte);
+    }
+    .badge-france {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 2px solid var(--texte);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      box-shadow: 2px 2px 0 var(--texte);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 680px;
+      margin: 0 auto 35px;
+      color: #444;
+    }
+    .hero-boutons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      text-decoration: none;
+      border-radius: 50px;
+      border: 3px solid var(--texte);
+      box-shadow: 4px 4px 0 var(--texte);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--texte);
+    }
+    .btn-jaune { background: var(--jaune); color: var(--texte); }
+    .btn-violet { background: var(--violet); color: #FFFFFF; }
+    .btn-orange { background: var(--orange); color: #FFFFFF; }
+
+    /* Sections & Cartes */
+    .conteneur {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+    .titre-section {
+      text-align: center;
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+    }
+    .sous-titre-section {
+      text-align: center;
+      color: #555;
+      max-width: 620px;
+      margin: 0 auto 45px;
+      font-size: 1.1rem;
+    }
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .carte {
+      background: var(--carte);
+      border: 3px solid var(--texte);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 6px 6px 0 var(--texte);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+    .carte:hover {
+      transform: translateY(-4px);
+    }
+    .emoji-carte {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+    .carte h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .carte p {
+      color: #4A4A55;
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+    .lien-carte {
+      font-weight: 700;
+      color: var(--violet);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .lien-carte:hover { text-decoration: underline; }
+
+    /* Bandeau Jeu de cartes */
+    .bandeau-jeu {
+      background: var(--violet);
+      color: #FFFFFF;
+      border-top: 3px solid var(--texte);
+      border-bottom: 3px solid var(--texte);
+      padding: 65px 20px;
+      text-align: center;
+    }
+    .bandeau-jeu h2 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+    .bandeau-jeu p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 1.15rem;
+      opacity: 0.95;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--texte);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer p { margin-bottom: 10px; opacity: 0.85; }
+    footer a { color: var(--jaune); text-decoration: none; margin: 0 10px; }
   </style>
 </head>
 <body>
-  <h1>Les FILOOS</h1>
-  <p>Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France.</p>
-  <a href="https://myspreadshop.fr" class="btn">Boutique Spreadshop</a>
-  <a href="https://redbubble.com" class="btn">Boutique Redbubble</a>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <a href="index.html" class="logo-texte">Les FILOOS</a>
+    <nav>
+      <a href="index.html" class="actif">Accueil</a>
+      <a href="boutique.html" class="btn-nav-boutique">Boutique</a>
+      <a href="#creations">Livres & Cahiers</a>
+      <a href="#jeu">Jeu de cartes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- BANNIÈRE PRINCIPALE -->
+  <section class="hero">
+    <span class="badge-france">🇫🇷 Imaginé et dessiné en France</span>
+    <h1>Bienvenue dans l'univers des FILOOS !</h1>
+    <p>Des petites créatures rigolotes aux grands yeux, pleines d'humour et de bonne humeur, à retrouver en livres, cahiers, jeu de cartes et vêtements.</p>
+    <div class="hero-boutons">
+      <a href="boutique.html" class="btn btn-orange">Découvrir la Boutique</a>
+      <a href="#creations" class="btn btn-jaune">Voir les Livres & Cahiers</a>
+    </div>
+  </section>
+
+  <!-- NOS CRÉATIONS -->
+  <section id="creations" class="conteneur">
+    <h2 class="titre-section">Nos créations originales</h2>
+    <p class="sous-titre-section">Chaque personnage a sa propre personnalité : Frite, Abeille, Magicien, Crabe, Bonhomme de neige et bien d'autres !</p>
+
+    <div class="grille">
+      <!-- Carte 1 : Boutique Spreadshop -->
+      <div class="carte">
+        <div>
+          <span class="emoji-carte">👕</span>
+          <h3>Vêtements & Tabliers</h3>
+          <p>Retrouvez nos créatures détourées sur t-shirts, sweats, tabliers de cuisine, mugs et magnets dans notre boutique officielle.</p>
+        </div>
+        <a href="boutique.html" class="lien-carte">Explorer la boutique →</a>
+      </div>
+
+      <!-- Carte 2 : Livres de coloriage -->
+      <div class="carte">
+        <div>
+          <span class="emoji-carte">🎨</span>
+          <h3>Livres de coloriage</h3>
+          <p>« Colorie-moi en arc-en-ciel ! » Des pages amusantes aux traits épais, idéales pour les enfants et les fans de dessins kawaii.</p>
+        </div>
+        <a href="#contact" class="lien-carte">Découvrir la collection →</a>
+      </div>
+
+      <!-- Carte 3 : Cahiers & Carnets -->
+      <div class="carte">
+        <div>
+          <span class="emoji-carte">📓</span>
+          <h3>La collection des cahiers</h3>
+          <p>Cahiers d'école, carnets à spirales et « Mes recettes à croquer » (avec notation de 1 à 5 frites !) pour accompagner votre quotidien.</p>
+        </div>
+        <a href="https://redbubble.com" target="_blank" class="lien-carte">Voir sur Redbubble →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JEU DE CARTES -->
+  <section id="jeu" class="bandeau-jeu">
+    <h2>🃏 Le Jeu de Cartes des FILOOS</h2>
+    <p>Affrontez l'ordinateur ou défiez vos amis en ligne avec un code secret ! 100 % gratuit, sans publicité et sans création de compte.</p>
+    <a href="#contact" class="btn btn-jaune">Jouer maintenant</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="conteneur" style="text-align: center;">
+    <h2 class="titre-section">Suivre l'aventure & Contact</h2>
+    <p class="sous-titre-section">Une question sur un livre, un cahier ou une commande ? Retrouvez-nous sur nos boutiques partenaires et sur Pinterest.</p>
+    <div class="hero-boutons">
+      <a href="boutique.html" class="btn btn-orange">Boutique Spreadshop</a>
+      <a href="https://redbubble.com" target="_blank" class="btn btn-violet">Boutique Redbubble</a>
+    </div>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer>
+    <p><strong>Les FILOOS™ · 2026</strong> — Créatures dessinées en France</p>
+    <p>
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="https://myspreadshop.fr" target="_blank">Spreadshop direct</a>
+    </p>
+  </footer>
+
 </body>
 </html>
