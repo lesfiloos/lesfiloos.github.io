@@ -42,13 +42,11 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(30, 30, 36, 0.09) 1.5px, transparent 1.5px);
+      background-image: radial-gradient(rgba(30, 30, 36, 0.08) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
       color: var(--ink);
       font-family: var(--font-body);
@@ -57,19 +55,12 @@
       overflow-x: hidden;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
 
     h1, h2, h3, h4 {
       font-family: var(--font-title);
-      line-height: 1.12;
+      line-height: 1.15;
       letter-spacing: 0.01em;
     }
 
@@ -114,87 +105,6 @@
     .btn-white { background-color: var(--white); color: var(--ink); }
     .btn-purple { background-color: var(--purple); color: var(--white); }
 
-    /* Bulles & onomatopées BD */
-    .comic-bubble {
-      display: inline-block;
-      background-color: var(--white);
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      border-radius: 16px 16px 16px 4px;
-      box-shadow: 3px 3px 0px var(--ink);
-      padding: 4px 12px;
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.85rem;
-      transform: rotate(-4deg);
-    }
-
-    /* Ruban bande dessinée défilant */
-    .comic-marquee {
-      background-color: var(--yellow);
-      border-top: var(--border-thick);
-      border-bottom: var(--border-thick);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 12px 0;
-    }
-
-    .comic-marquee-track {
-      display: inline-flex;
-      gap: 36px;
-      animation: marqueeScroll 24s linear infinite;
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-    }
-
-    .comic-marquee-track span {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* En-têtes de section */
-    .section-header {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 48px;
-      position: relative;
-    }
-
-    .section-tag {
-      display: inline-block;
-      background-color: var(--yellow);
-      color: var(--ink);
-      font-family: var(--font-title);
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 6px 16px;
-      border-radius: var(--radius-pill);
-      border: var(--border-thick);
-      box-shadow: 3px 3px 0px var(--ink);
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      transform: rotate(-1deg);
-    }
-
-    .section-title {
-      font-size: clamp(2.05rem, 4.2vw, 2.95rem);
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #3E3E4E;
-    }
-
     /* Navigation */
     .site-header {
       position: sticky;
@@ -209,15 +119,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 82px;
+      min-height: 80px;
       gap: 16px;
     }
 
-    .brand-logo img {
-      height: 54px;
-      width: auto;
-      object-fit: contain;
-    }
+    .brand-logo img { height: 52px; width: auto; object-fit: contain; }
 
     .nav-menu {
       display: flex;
@@ -274,17 +180,38 @@
       font-weight: 800;
     }
 
-    /* Hero */
+    /* ==========================================================================
+       BANNIÈRE ILLUSTRÉE FULL-WIDTH + HERO COMPACT
+       ========================================================================== */
+    .banner-showcase {
+      padding: 26px 0 0;
+    }
+
+    .banner-frame {
+      width: 100%;
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background-color: #0D213A;
+    }
+
+    .banner-frame picture,
+    .banner-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .hero {
-      padding: 58px 0 74px;
-      position: relative;
+      padding: 44px 0 74px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
-      gap: 44px;
+      gap: 40px;
     }
 
     .france-badge {
@@ -295,17 +222,17 @@
       border: var(--border-thick);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-sm);
-      padding: 8px 18px;
+      padding: 7px 16px;
       font-family: var(--font-title);
       font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-      transform: rotate(-1.5deg);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      transform: rotate(-1deg);
     }
 
     .hero-title {
-      font-size: clamp(2.55rem, 5vw, 3.95rem);
-      margin-bottom: 18px;
+      font-size: clamp(2.35rem, 4.5vw, 3.6rem);
+      margin-bottom: 16px;
     }
 
     .hero-title .highlight-yellow {
@@ -319,35 +246,34 @@
     }
 
     .hero-desc {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #363644;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
       max-width: 580px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
+    /* 4 créatures vedettes flottantes avec micro-bulles discrètes au survol */
     .hero-stage {
-      position: relative;
       background-color: var(--yellow);
       border: var(--border-thick);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
-      padding: 28px;
-      min-height: 420px;
+      padding: 22px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 16px;
       align-items: center;
       justify-items: center;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 140, 26, 0.28) 0%, transparent 50%);
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 140, 26, 0.25) 0%, transparent 50%);
     }
 
     .hero-mascot-card {
@@ -356,9 +282,9 @@
       border: var(--border-thick);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
-      padding: 14px;
+      padding: 12px;
       width: 100%;
-      height: 178px;
+      height: 158px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -370,21 +296,98 @@
     .hero-mascot-card:nth-child(4) { animation-delay: 2.7s; }
 
     .hero-mascot-card img {
-      max-height: 145px;
+      max-height: 130px;
       width: auto;
       object-fit: contain;
     }
 
-    .mascot-bubble {
+    /* Micro-bulle réduite et discrète (visible au survol) */
+    .mini-bubble {
       position: absolute;
-      top: -12px;
-      right: -8px;
-      z-index: 3;
+      top: 8px;
+      right: 8px;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px 10px 10px 2px;
+      box-shadow: 2px 2px 0px var(--ink);
+      padding: 2px 7px;
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.68rem;
+      line-height: 1.2;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .hero-mascot-card:hover .mini-bubble {
+      opacity: 1;
+      transform: scale(1);
     }
 
     @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(1.5deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Ruban bande dessinée défilant */
+    .comic-marquee {
+      background-color: var(--yellow);
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 11px 0;
+    }
+
+    .comic-marquee-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: marqueeScroll 26s linear infinite;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* En-têtes de section */
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0px var(--ink);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #3E3E4E;
     }
 
     /* Section Les Créatures */
@@ -401,7 +404,6 @@
     }
 
     .creature-card {
-      position: relative;
       background-color: var(--white);
       border: var(--border-thick);
       border-radius: var(--radius-md);
@@ -414,13 +416,8 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .creature-card:nth-child(odd):hover {
-      transform: translateY(-6px) rotate(-1deg);
-      box-shadow: 8px 10px 0px var(--ink);
-    }
-
-    .creature-card:nth-child(even):hover {
-      transform: translateY(-6px) rotate(1deg);
+    .creature-card:hover {
+      transform: translateY(-6px);
       box-shadow: 8px 10px 0px var(--ink);
     }
 
@@ -445,7 +442,7 @@
     }
 
     .creature-card:hover .creature-img-box img {
-      transform: scale(1.08);
+      transform: scale(1.07);
     }
 
     .creature-name { font-size: 1.35rem; margin-bottom: 6px; }
@@ -738,7 +735,7 @@
       padding: 2px 12px;
     }
 
-    /* Boutiques intégrées dans l'univers */
+    /* Boutiques */
     .shops-section { padding: 0 0 85px; }
 
     .shops-grid {
@@ -841,7 +838,7 @@
       .nav-menu {
         display: none;
         position: absolute;
-        top: 82px;
+        top: 80px;
         left: 0;
         right: 0;
         background-color: var(--bg-cream);
@@ -855,12 +852,14 @@
       .nav-cta { padding: 8px 14px; font-size: 0.9rem; }
       .books-grid, .shops-grid, .footer-grid { grid-template-columns: 1fr; }
       .cardgame-banner { padding: 34px 22px; }
+      .banner-showcase { padding-top: 16px; }
+      .banner-frame { border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
     }
 
     @media (max-width: 520px) {
       .creatures-grid, .wanted-grid { grid-template-columns: 1fr; }
-      .hero-stage { padding: 18px; min-height: 340px; }
-      .hero-mascot-card { height: 145px; }
+      .hero-stage { padding: 16px; }
+      .hero-mascot-card { height: 138px; }
     }
   </style>
 </head>
@@ -890,7 +889,19 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Grande bannière illustrée responsive (PC + Mobile) -->
+    <section class="banner-showcase" aria-label="Bannière Les FILOOS">
+      <div class="container">
+        <div class="banner-frame">
+          <picture>
+            <source media="(max-width: 768px)" srcset="banniere_noel_mobile.webp" />
+            <img src="banniere_noel_1920.webp" alt="Bannière officielle Les FILOOS™" />
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accroche & 4 créatures vedettes -->
     <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -916,19 +927,19 @@
 
         <div class="hero-stage" aria-label="Créatures vedettes Les FILOOS">
           <div class="hero-mascot-card">
-            <span class="comic-bubble mascot-bubble">Crousti !</span>
+            <span class="mini-bubble">Crousti</span>
             <img src="frite.png" alt="Filoo Frite" />
           </div>
           <div class="hero-mascot-card">
-            <span class="comic-bubble mascot-bubble">Pouf !</span>
+            <span class="mini-bubble">Pouf !</span>
             <img src="magicien.png" alt="Filoo Magicien" />
           </div>
           <div class="hero-mascot-card">
-            <span class="comic-bubble mascot-bubble">Bzzz !</span>
+            <span class="mini-bubble">Bzzz</span>
             <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
           </div>
           <div class="hero-mascot-card">
-            <span class="comic-bubble mascot-bubble">Plouf !</span>
+            <span class="mini-bubble">Plouf</span>
             <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
           </div>
         </div>
@@ -963,72 +974,56 @@
 
         <div class="creatures-grid">
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="frite.png" alt="Filoo Frite" />
-            </div>
+            <div class="creature-img-box"><img src="frite.png" alt="Filoo Frite" /></div>
             <h3 class="creature-name">Filoo Frite</h3>
             <p class="creature-tag">Croustillant et toujours prêt pour la fête !</p>
             <a href="boutique.html?perso=frite" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
-            </div>
+            <div class="creature-img-box"><img src="abeille_aplat_5000.png" alt="Filoo Abeille" /></div>
             <h3 class="creature-name">Filoo Abeille</h3>
             <p class="creature-tag">Bzzz ! Toujours à fond pour récolter la bonne humeur.</p>
             <a href="boutique.html?perso=abeille" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="magicien.png" alt="Filoo Magicien" />
-            </div>
+            <div class="creature-img-box"><img src="magicien.png" alt="Filoo Magicien" /></div>
             <h3 class="creature-name">Filoo Magicien</h3>
             <p class="creature-tag">Abracadabra ! Spécialiste des tours farfelus.</p>
             <a href="boutique.html?perso=magicien" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="crabe_aplat_5000.png" alt="Filoo Crabe" />
-            </div>
+            <div class="creature-img-box"><img src="crabe_aplat_5000.png" alt="Filoo Crabe" /></div>
             <h3 class="creature-name">Filoo Crabe</h3>
             <p class="creature-tag">Il marche de travers mais garde toujours le sourire.</p>
             <a href="boutique.html?perso=crabe" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="bonhomme_neige_aplat_5000.png" alt="Filoo Bonhomme de neige" />
-            </div>
+            <div class="creature-img-box"><img src="bonhomme_neige_aplat_5000.png" alt="Filoo Bonhomme de neige" /></div>
             <h3 class="creature-name">Filoo Neige</h3>
             <p class="creature-tag">Frais comme un gardon, même au milieu de l'été.</p>
             <a href="boutique.html?perso=neige" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="poireau_aplat_5000.png" alt="Filoo Poireau" />
-            </div>
+            <div class="creature-img-box"><img src="poireau_aplat_5000.png" alt="Filoo Poireau" /></div>
             <h3 class="creature-name">Filoo Poireau</h3>
             <p class="creature-tag">La star vitaminée du potager des Filoos.</p>
             <a href="boutique.html?perso=poireau" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="renne_aplat_5000.png" alt="Filoo Renne" />
-            </div>
+            <div class="creature-img-box"><img src="renne_aplat_5000.png" alt="Filoo Renne" /></div>
             <h3 class="creature-name">Filoo Renne</h3>
             <p class="creature-tag">Toujours partant pour livrer des cadeaux rigolos.</p>
             <a href="boutique.html?perso=renne" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
           <article class="creature-card">
-            <div class="creature-img-box">
-              <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
-            </div>
+            <div class="creature-img-box"><img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" /></div>
             <h3 class="creature-name">Filoo Sous-marin</h3>
             <p class="creature-tag">Cap sur les profondeurs avec son périscope grand ouvert !</p>
             <a href="boutique.html?perso=sousmarin" class="btn btn-yellow creature-btn">Voir en boutique →</a>
@@ -1051,9 +1046,7 @@
 
         <div class="wanted-grid">
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="magicien_mockup.jpg" alt="Affiche Filoo Magicien" />
-            </div>
+            <div class="poster-frame"><img src="magicien_mockup.jpg" alt="Affiche Filoo Magicien" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Affiche Magicien</h3>
               <span class="wanted-badge">Édition BD</span>
@@ -1061,9 +1054,7 @@
           </article>
 
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="wanted_frite_redbubble.jpg" alt="Avis de recherche Wanted Filoo Frite" />
-            </div>
+            <div class="poster-frame"><img src="wanted_frite_redbubble.jpg" alt="Avis de recherche Wanted Filoo Frite" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Wanted : Frite</h3>
               <span class="wanted-badge">Avis de recherche</span>
@@ -1071,9 +1062,7 @@
           </article>
 
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="wanted_abeille_redbubble.jpg" alt="Avis de recherche Wanted Filoo Abeille" />
-            </div>
+            <div class="poster-frame"><img src="wanted_abeille_redbubble.jpg" alt="Avis de recherche Wanted Filoo Abeille" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Wanted : Abeille</h3>
               <span class="wanted-badge">Avis de recherche</span>
@@ -1081,9 +1070,7 @@
           </article>
 
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="wanted_crabe_redbubble.jpg" alt="Avis de recherche Wanted Filoo Crabe" />
-            </div>
+            <div class="poster-frame"><img src="wanted_crabe_redbubble.jpg" alt="Avis de recherche Wanted Filoo Crabe" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Wanted : Crabe</h3>
               <span class="wanted-badge">Avis de recherche</span>
@@ -1091,9 +1078,7 @@
           </article>
 
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="wanted_lion_redbubble.jpg" alt="Avis de recherche Wanted Filoo Lion" />
-            </div>
+            <div class="poster-frame"><img src="wanted_lion_redbubble.jpg" alt="Avis de recherche Wanted Filoo Lion" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Wanted : Lion</h3>
               <span class="wanted-badge">Avis de recherche</span>
@@ -1101,9 +1086,7 @@
           </article>
 
           <article class="wanted-card">
-            <div class="poster-frame">
-              <img src="wanted_sousmarin_redbubble.jpg" alt="Avis de recherche Wanted Filoo Sous-marin" />
-            </div>
+            <div class="poster-frame"><img src="wanted_sousmarin_redbubble.jpg" alt="Avis de recherche Wanted Filoo Sous-marin" /></div>
             <div class="wanted-info">
               <h3 class="wanted-title">Wanted : Sous-marin</h3>
               <span class="wanted-badge">Avis de recherche</span>
