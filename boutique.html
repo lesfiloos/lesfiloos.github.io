@@ -1,162 +1,681 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boutique Officielle — Les FILOOS</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique Officielle — Les FILOOS™</title>
+  <meta name="description" content="Découvre tous les produits Les FILOOS™ : t-shirts, mugs, affiches Wanted, cahiers de coloriage et carnet Mes recettes à croquer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --jaune: #FFD13B;
+      --bg-cream: #FFFDF7;
+      --bg-cream-alt: #FFF5D6;
+      --yellow: #FFD13B;
       --orange: #FF8C1A;
-      --violet: #6C4AB6;
-      --fond: #FFFDF7;
-      --texte: #1E1E24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: var(--fond);
-      color: var(--texte);
-      line-height: 1.6;
-    }
-    h1, h2, .logo-texte { font-family: 'Fredoka', sans-serif; }
+      --orange-hover: #ff7700;
+      --purple: #6C4AB6;
+      --purple-dark: #543696;
+      --ink: #1E1E24;
+      --white: #FFFFFF;
 
-    /* Navigation identique à l'accueil */
-    header {
-      background: #FFFFFF;
-      border-bottom: 3px solid var(--texte);
+      --border-thick: 3px solid var(--ink);
+      --shadow-sm: 4px 4px 0px var(--ink);
+      --shadow-md: 6px 6px 0px var(--ink);
+      --shadow-lg: 10px 10px 0px var(--ink);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+
+      --font-title: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(30, 30, 36, 0.09) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-title);
+      line-height: 1.15;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-orange { background-color: var(--orange); color: var(--white); }
+    .btn-orange:hover { background-color: var(--orange-hover); }
+    .btn-yellow { background-color: var(--yellow); color: var(--ink); }
+    .btn-white { background-color: var(--white); color: var(--ink); }
+    .btn-purple { background-color: var(--purple); color: var(--white); }
+
+    /* Header */
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 15px 5%;
+      background-color: rgba(255, 253, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--border-thick);
+    }
+
+    .nav-wrapper {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+      gap: 16px;
+    }
+
+    .brand-logo img { height: 54px; width: auto; object-fit: contain; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 1.02rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover, .nav-link.active { color: var(--orange); }
+
+    .nav-cta { padding: 10px 20px; font-size: 0.98rem; }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--yellow);
+      border: var(--border-thick);
+      border-radius: var(--radius-sm);
+      box-shadow: 3px 3px 0px var(--ink);
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    /* En-tête Boutique */
+    .shop-hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+
+    .shop-hero .section-tag {
+      display: inline-block;
+      background-color: var(--yellow);
+      border: var(--border-thick);
+      border-radius: var(--radius-pill);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 6px 16px;
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .shop-hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.3rem);
+      margin-bottom: 12px;
+    }
+
+    .shop-hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #424252;
+    }
+
+    /* Barre de filtres BD */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+
+    .filter-btn {
+      background-color: var(--white);
+      color: var(--ink);
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .filter-btn:hover { transform: translate(-1px, -1px); }
+
+    .filter-btn.is-active {
+      background-color: var(--yellow);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Grille produits */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 76px;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover { transform: translateY(-5px); }
+
+    .product-card.is-hidden { display: none; }
+
+    .product-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-cream);
+      border: var(--border-thick);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .product-badge {
+      background-color: var(--bg-cream-alt);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-family: var(--font-title);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .product-store {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+
+    .product-card h2 {
+      font-size: 1.32rem;
+      margin-bottom: 6px;
+    }
+
+    .product-card p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #4E4E5E;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-actions .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Bloc Spreadshop intégré à la charte */
+    .spreadshop-zone {
+      background-color: var(--bg-cream-alt);
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+      padding: 72px 0;
+    }
+
+    .spreadshop-card {
+      background-color: var(--white);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 36px;
+    }
+
+    .spreadshop-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed rgba(30, 30, 36, 0.25);
+    }
+
+    .spreadshop-header h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 6px; }
+    .spreadshop-header p { font-weight: 700; color: #464655; }
+
+    .spreadshop-embed-box {
+      background-color: var(--bg-cream);
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 420px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      padding: 46px 0 28px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .logo-texte {
-      font-size: 1.8rem;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #B8B8C7;
       font-weight: 700;
-      color: var(--texte);
-      text-decoration: none;
-      background: var(--jaune);
-      padding: 5px 16px;
-      border: 3px solid var(--texte);
-      border-radius: 50px;
-      box-shadow: 3px 3px 0 var(--texte);
-    }
-    nav { display: flex; gap: 12px; flex-wrap: wrap; }
-    nav a {
-      text-decoration: none;
-      color: var(--texte);
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 25px;
-    }
-    nav a.btn-nav-boutique {
-      background: var(--orange);
-      color: #fff;
-      border: 2px solid var(--texte);
-      box-shadow: 2px 2px 0 var(--texte);
     }
 
-    .entete-boutique {
-      text-align: center;
-      padding: 40px 20px 25px;
-      background: #FFF3C4;
-      border-bottom: 3px solid var(--texte);
+    @media (max-width: 960px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .entete-boutique h1 { font-size: 2.4rem; margin-bottom: 8px; }
-    .zone-shop {
-      max-width: 1250px;
-      margin: 30px auto;
-      padding: 0 20px;
-      min-height: 600px;
-    }
-    .encart-secours {
-      text-align: center;
-      background: #FFFFFF;
-      border: 3px solid var(--texte);
-      border-radius: 20px;
-      padding: 30px;
-      margin: 45px auto;
-      max-width: 750px;
-      box-shadow: 5px 5px 0 var(--texte);
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 25px;
-      margin: 12px 6px 0;
-      font-family: 'Fredoka', sans-serif;
-      text-decoration: none;
-      border-radius: 50px;
-      border: 3px solid var(--texte);
-      box-shadow: 3px 3px 0 var(--texte);
-    }
-    .btn-orange { background: var(--orange); color: #fff; }
-    .btn-violet { background: var(--violet); color: #fff; }
 
-    footer {
-      background: var(--texte);
-      color: #FFFFFF;
-      text-align: center;
-      padding: 35px 20px;
-      margin-top: 50px;
+    @media (max-width: 768px) {
+      .mobile-toggle { display: inline-flex; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-cream);
+        border-bottom: var(--border-thick);
+        flex-direction: column;
+        padding: 24px 20px;
+        gap: 16px;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-menu.is-open { display: flex; }
+      .spreadshop-card { padding: 22px; }
     }
-    footer a { color: var(--jaune); text-decoration: none; margin: 0 10px; }
+
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <a href="index.html" class="logo-texte">Les FILOOS</a>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="boutique.html" class="btn-nav-boutique">Boutique</a>
-      <a href="index.html#creations">Livres & Cahiers</a>
-      <a href="index.html#jeu">Jeu de cartes</a>
-      <a href="index.html#contact">Contact</a>
-    </nav>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo" aria-label="Accueil Les FILOOS">
+        <img src="logo.png" alt="Logo officiel Les FILOOS™" />
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="index.html#creatures" class="nav-link">Les Créatures</a></li>
+          <li><a href="index.html#wanted" class="nav-link">Affiches Wanted</a></li>
+          <li><a href="index.html#livres" class="nav-link">Cahiers &amp; Livres</a></li>
+          <li><a href="index.html#jeu-de-cartes" class="nav-link">Jeu de cartes</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="boutique.html" class="btn btn-orange nav-cta">Boutique 🛍️</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <section class="entete-boutique">
-    <h1>La Boutique Officielle des FILOOS</h1>
-    <p>T-shirts, tabliers, mugs, stickers et accessoires imprimés à la demande.</p>
-  </section>
+  <main>
+    <section class="shop-hero">
+      <div class="container">
+        <span class="section-tag">Boutique Officielle Les FILOOS™</span>
+        <h1>Adopte tes créatures préférées</h1>
+        <p>
+          Filtre par catégorie ou par personnage pour retrouver nos t-shirts et accessoires
+          (Spreadshop), affiches Wanted et stickers (Redbubble), ainsi que nos cahiers et carnets.
+        </p>
 
-  <!-- VOTRE BOUTIQUE SPREADSHOP INTÉGRÉE -->
-  <main class="zone-shop">
-    <div id="myShop">
-      <a href="https://lesfiloos.myspreadshop.fr">lesfiloos</a>
-    </div>
+        <div class="filter-bar" role="tablist" aria-label="Filtrer les créations">
+          <button class="filter-btn is-active" data-filter="all">Tout voir</button>
+          <button class="filter-btn" data-filter="merch">👕 Vêtements &amp; Merch</button>
+          <button class="filter-btn" data-filter="wanted">🕵️ Affiches Wanted</button>
+          <button class="filter-btn" data-filter="livres">📖 Cahiers &amp; Carnets</button>
+          <button class="filter-btn" data-filter="frite">🍟 Frite</button>
+          <button class="filter-btn" data-filter="abeille">🐝 Abeille</button>
+          <button class="filter-btn" data-filter="magicien">🎩 Magicien</button>
+          <button class="filter-btn" data-filter="crabe">🦀 Crabe</button>
+          <button class="filter-btn" data-filter="sousmarin"> submarine Sous-marin</button>
+        </div>
 
-    <script>
-      var spread_shop_config = {
-        shopName: 'lesfiloos',
-        locale: 'fr_FR',
-        prefix: 'https://lesfiloos.myspreadshop.fr',
-        baseId: 'myShop'
-      };
-    </script>
+        <div class="products-grid" id="productsGrid">
+          <!-- Merch Frite -->
+          <article class="product-card" data-tags="merch frite">
+            <div>
+              <div class="product-media"><img src="frite.png" alt="Collection Filoo Frite" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Vêtements &amp; Mugs</span>
+                <span class="product-store">Spreadshop</span>
+              </div>
+              <h2>Collection Filoo Frite</h2>
+              <p>T-shirts, sweats, tote-bags et mugs à l'effigie de Filoo Frite.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-orange">Voir sur Spreadshop ↗</a>
+            </div>
+          </article>
 
-    <script type="text/javascript"
-            src="https://lesfiloos.myspreadshop.fr/shopfiles/shopclient/shopclient.nocache.js">
-    </script>
+          <!-- Merch Abeille -->
+          <article class="product-card" data-tags="merch abeille">
+            <div>
+              <div class="product-media"><img src="abeille_aplat_5000.png" alt="Collection Filoo Abeille" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Vêtements &amp; Mugs</span>
+                <span class="product-store">Spreadshop</span>
+              </div>
+              <h2>Collection Filoo Abeille</h2>
+              <p>Une touche jaune et dynamique avec Filoo Abeille pour petits et grands.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-orange">Voir sur Spreadshop ↗</a>
+            </div>
+          </article>
 
-    <!-- Lien complémentaire vers Redbubble -->
-    <div class="encart-secours">
-      <h2>Vous cherchez nos cahiers à spirales ou posters ?</h2>
-      <p>Retrouvez également nos collections papeterie et décoration murale sur notre boutique Redbubble :</p>
-      <a href="https://redbubble.com" target="_blank" class="btn btn-violet">Visiter notre boutique Redbubble</a>
-    </div>
+          <!-- Merch Magicien -->
+          <article class="product-card" data-tags="merch magicien">
+            <div>
+              <div class="product-media"><img src="magicien.png" alt="Collection Filoo Magicien" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Vêtements &amp; Mugs</span>
+                <span class="product-store">Spreadshop</span>
+              </div>
+              <h2>Collection Filoo Magicien</h2>
+              <p>Des créations pleines de magie et d'humour avec Filoo Magicien.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-orange">Voir sur Spreadshop ↗</a>
+            </div>
+          </article>
+
+          <!-- Wanted Frite -->
+          <article class="product-card" data-tags="wanted frite">
+            <div>
+              <div class="product-media"><img src="wanted_frite_redbubble.jpg" alt="Affiche Wanted Filoo Frite" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Poster &amp; Sticker</span>
+                <span class="product-store">Redbubble</span>
+              </div>
+              <h2>Avis de recherche : Frite</h2>
+              <p>Affiche humoristique Wanted disponible en poster, sticker, coque et déco.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Voir sur Redbubble ↗</a>
+            </div>
+          </article>
+
+          <!-- Wanted Abeille -->
+          <article class="product-card" data-tags="wanted abeille">
+            <div>
+              <div class="product-media"><img src="wanted_abeille_redbubble.jpg" alt="Affiche Wanted Filoo Abeille" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Poster &amp; Sticker</span>
+                <span class="product-store">Redbubble</span>
+              </div>
+              <h2>Avis de recherche : Abeille</h2>
+              <p>L'abeille la plus recherchée du quartier en affiche et autocollant.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Voir sur Redbubble ↗</a>
+            </div>
+          </article>
+
+          <!-- Wanted Crabe -->
+          <article class="product-card" data-tags="wanted crabe">
+            <div>
+              <div class="product-media"><img src="wanted_crabe_redbubble.jpg" alt="Affiche Wanted Filoo Crabe" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Poster &amp; Sticker</span>
+                <span class="product-store">Redbubble</span>
+              </div>
+              <h2>Avis de recherche : Crabe</h2>
+              <p>Un poster décalé pour chambre d'enfant, bureau ou coin BD.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Voir sur Redbubble ↗</a>
+            </div>
+          </article>
+
+          <!-- Wanted Sous-marin -->
+          <article class="product-card" data-tags="wanted sousmarin">
+            <div>
+              <div class="product-media"><img src="wanted_sousmarin_redbubble.jpg" alt="Affiche Wanted Filoo Sous-marin" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Poster &amp; Sticker</span>
+                <span class="product-store">Redbubble</span>
+              </div>
+              <h2>Avis de recherche : Sous-marin</h2>
+              <p>En plongée vers l'aventure avec l'affiche Wanted Sous-marin.</p>
+            </div>
+            <div class="product-actions">
+              <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">Voir sur Redbubble ↗</a>
+            </div>
+          </article>
+
+          <!-- Cahier Citrouille Automne -->
+          <article class="product-card" data-tags="livres">
+            <div>
+              <div class="product-media"><img src="cahier_citrouille_automne.png" alt="Cahier Citrouille Automne Les FILOOS" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Coloriage dès 3 ans</span>
+                <span class="product-store">Édition FILOOS</span>
+              </div>
+              <h2>Cahiers &amp; Livres de Coloriage</h2>
+              <p>Contours épais, dessins sur une seule face et créatures à nommer soi-même.</p>
+            </div>
+            <div class="product-actions">
+              <a href="index.html#livres" class="btn btn-yellow">En savoir plus →</a>
+            </div>
+          </article>
+
+          <!-- Carnet Mes recettes à croquer -->
+          <article class="product-card" data-tags="livres frite">
+            <div>
+              <div class="product-media"><img src="frite.png" alt="Carnet Mes recettes à croquer" /></div>
+              <div class="product-meta">
+                <span class="product-badge">Note de 1 à 5 frites 🍟</span>
+                <span class="product-store">Édition FILOOS</span>
+              </div>
+              <h2>Carnet « Mes recettes à croquer »</h2>
+              <p>Note tes recettes préférées et donne-leur une note gourmande de 1 à 5 frites.</p>
+            </div>
+            <div class="product-actions">
+              <a href="index.html#livres" class="btn btn-yellow">Découvrir le carnet →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone Spreadshop -->
+    <section class="spreadshop-zone">
+      <div class="container">
+        <div class="spreadshop-card">
+          <div class="spreadshop-header">
+            <div>
+              <h2>Boutique Spreadshop — lesfiloos.myspreadshop.fr</h2>
+              <p>
+                Tu peux ouvrir la boutique officielle dans un nouvel onglet ou coller ici le script
+                d'intégration Spreadshop si tu souhaites afficher les produits directement dans ce cadre.
+              </p>
+            </div>
+            <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
+              Ouvrir lesfiloos.myspreadshop.fr ↗
+            </a>
+          </div>
+
+          <div class="spreadshop-embed-box" id="spreadshopEmbed">
+            <!-- Si Spreadshop te fournit un script <script src="..."></script> d'intégration,
+                 tu peux le coller ici à la place de ce bloc d'aperçu. -->
+            <div style="text-align:center; padding: 36px 16px;">
+              <p style="font-family:var(--font-title); font-size:1.35rem; margin-bottom:10px;">
+                Accès direct aux vêtements &amp; accessoires Les FILOOS™
+              </p>
+              <p style="font-weight:700; color:#4E4E5E; max-width:540px; margin:0 auto 22px;">
+                Commande tes t-shirts, sweats, mugs et accessoires directement sur
+                <strong>lesfiloos.myspreadshop.fr</strong> ou retrouve nos affiches sur Redbubble.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+                <a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
+                  Boutique Spreadshop ↗
+                </a>
+                <a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener noreferrer" class="btn btn-purple">
+                  Boutique Redbubble ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p><strong>Les FILOOS™ · 2026</strong> — Créatures dessinées en France</p>
-    <p><a href="index.html">Retour à l'accueil</a></p>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>© 2026 Les FILOOS™ — Tous droits réservés.</span>
+      <a href="index.html" style="color:var(--yellow); font-family:var(--font-title);">← Retour à l'accueil</a>
+    </div>
   </footer>
 
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', isOpen);
+      mobileToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    function applyFilter(filterValue) {
+      filterBtns.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.filter === filterValue);
+      });
+
+      productCards.forEach((card) => {
+        const tags = (card.dataset.tags || '').split(/\s+/);
+        const show = filterValue === 'all' || tags.includes(filterValue);
+        card.classList.toggle('is-hidden', !show);
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // Permet d'arriver directement filtré depuis index.html (?perso=frite ou ?cat=livres)
+    const params = new URLSearchParams(window.location.search);
+    const initialFilter = params.get('perso') || params.get('cat') || 'all';
+    if (initialFilter !== 'all') {
+      applyFilter(initialFilter);
+    }
+  </script>
 </body>
 </html>
