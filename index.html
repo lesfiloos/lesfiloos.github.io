@@ -6,18 +6,14 @@
   <title>Les FILOOS™ — Des petites créatures rigolotes aux grands yeux</title>
   <meta name="description" content="Les FILOOS™ : Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France. Boutique officielle, affiches Wanted, livres de coloriage et jeu de cartes gratuit." />
 
-  <!-- Polices Google Fonts : Fredoka & Nunito -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       VARIABLES & CHARTE GRAPHIQUE LES FILOOS™
-       ========================================================================== */
     :root {
       --bg-cream: #FFFDF7;
-      --bg-cream-alt: #FFF6DC;
+      --bg-cream-alt: #FFF5D6;
       --yellow: #FFD13B;
       --orange: #FF8C1A;
       --orange-hover: #ff7700;
@@ -40,9 +36,6 @@
       --font-body: 'Nunito', sans-serif;
     }
 
-    /* ==========================================================================
-       RESET & BASE
-       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -55,8 +48,8 @@
 
     body {
       background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(30, 30, 36, 0.08) 1.5px, transparent 1.5px);
-      background-size: 24px 24px;
+      background-image: radial-gradient(rgba(30, 30, 36, 0.09) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
       color: var(--ink);
       font-family: var(--font-body);
       font-size: 16px;
@@ -76,20 +69,18 @@
 
     h1, h2, h3, h4 {
       font-family: var(--font-title);
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: 0.01em;
     }
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ==========================================================================
-       BOUTONS STYLE BD
-       ========================================================================== */
+    /* Boutons BD */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -103,7 +94,7 @@
       border: var(--border-thick);
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
       text-align: center;
     }
 
@@ -117,37 +108,64 @@
       box-shadow: 1px 1px 0px var(--ink);
     }
 
-    .btn-orange {
-      background-color: var(--orange);
-      color: var(--white);
-    }
+    .btn-orange { background-color: var(--orange); color: var(--white); }
+    .btn-orange:hover { background-color: var(--orange-hover); }
+    .btn-yellow { background-color: var(--yellow); color: var(--ink); }
+    .btn-white { background-color: var(--white); color: var(--ink); }
+    .btn-purple { background-color: var(--purple); color: var(--white); }
 
-    .btn-orange:hover {
-      background-color: var(--orange-hover);
-    }
-
-    .btn-yellow {
-      background-color: var(--yellow);
-      color: var(--ink);
-    }
-
-    .btn-white {
+    /* Bulles & onomatopées BD */
+    .comic-bubble {
+      display: inline-block;
       background-color: var(--white);
       color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px 16px 16px 4px;
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 4px 12px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transform: rotate(-4deg);
     }
 
-    .btn-purple {
-      background-color: var(--purple);
-      color: var(--white);
+    /* Ruban bande dessinée défilant */
+    .comic-marquee {
+      background-color: var(--yellow);
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
     }
 
-    /* ==========================================================================
-       EN-TÊTES DE SECTIONS
-       ========================================================================== */
+    .comic-marquee-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: marqueeScroll 24s linear infinite;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+    }
+
+    .comic-marquee-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* En-têtes de section */
     .section-header {
       text-align: center;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto 48px;
+      position: relative;
     }
 
     .section-tag {
@@ -163,22 +181,21 @@
       box-shadow: 3px 3px 0px var(--ink);
       margin-bottom: 14px;
       text-transform: uppercase;
+      transform: rotate(-1deg);
     }
 
     .section-title {
-      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-size: clamp(2.05rem, 4.2vw, 2.95rem);
       margin-bottom: 12px;
     }
 
     .section-subtitle {
       font-size: 1.12rem;
       font-weight: 700;
-      color: #464655;
+      color: #3E3E4E;
     }
 
-    /* ==========================================================================
-       NAVIGATION (HEADER)
-       ========================================================================== */
+    /* Navigation */
     .site-header {
       position: sticky;
       top: 0;
@@ -194,13 +211,6 @@
       justify-content: space-between;
       min-height: 82px;
       gap: 16px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
     }
 
     .brand-logo img {
@@ -225,9 +235,7 @@
       transition: color 0.15s ease;
     }
 
-    .nav-link:hover {
-      color: var(--orange);
-    }
+    .nav-link:hover { color: var(--orange); }
 
     .nav-link::after {
       content: "";
@@ -241,9 +249,7 @@
       transition: width 0.2s ease;
     }
 
-    .nav-link:hover::after {
-      width: 100%;
-    }
+    .nav-link:hover::after { width: 100%; }
 
     .nav-actions {
       display: flex;
@@ -251,10 +257,7 @@
       gap: 12px;
     }
 
-    .nav-cta {
-      padding: 10px 20px;
-      font-size: 0.98rem;
-    }
+    .nav-cta { padding: 10px 20px; font-size: 0.98rem; }
 
     .mobile-toggle {
       display: none;
@@ -271,13 +274,10 @@
       font-weight: 800;
     }
 
-    /* ==========================================================================
-       BANNIÈRE D'ACCUEIL (HERO)
-       ========================================================================== */
+    /* Hero */
     .hero {
-      padding: 64px 0 80px;
+      padding: 58px 0 74px;
       position: relative;
-      overflow: hidden;
     }
 
     .hero-grid {
@@ -304,14 +304,14 @@
     }
 
     .hero-title {
-      font-size: clamp(2.5rem, 5vw, 3.9rem);
+      font-size: clamp(2.55rem, 5vw, 3.95rem);
       margin-bottom: 18px;
     }
 
     .hero-title .highlight-yellow {
       background-color: var(--yellow);
-      padding: 0 12px;
-      border-radius: 14px;
+      padding: 0 14px;
+      border-radius: 16px;
       border: var(--border-thick);
       box-shadow: 4px 4px 0px var(--ink);
       display: inline-block;
@@ -319,10 +319,10 @@
     }
 
     .hero-desc {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: #363644;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       max-width: 580px;
     }
 
@@ -332,7 +332,6 @@
       gap: 16px;
     }
 
-    /* Scène des 4 créatures vedettes flottantes */
     .hero-stage {
       position: relative;
       background-color: var(--yellow);
@@ -340,42 +339,35 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
       padding: 28px;
-      min-height: 410px;
+      min-height: 420px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
       align-items: center;
       justify-items: center;
       background-image:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(255, 140, 26, 0.25) 0%, transparent 50%);
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 140, 26, 0.28) 0%, transparent 50%);
     }
 
     .hero-mascot-card {
+      position: relative;
       background-color: var(--white);
       border: var(--border-thick);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
       padding: 14px;
       width: 100%;
-      height: 175px;
+      height: 178px;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: floatSoft 4s ease-in-out infinite;
+      animation: floatSoft 4.2s ease-in-out infinite;
     }
 
-    .hero-mascot-card:nth-child(2) {
-      animation-delay: 0.9s;
-    }
-
-    .hero-mascot-card:nth-child(3) {
-      animation-delay: 1.8s;
-    }
-
-    .hero-mascot-card:nth-child(4) {
-      animation-delay: 2.7s;
-    }
+    .hero-mascot-card:nth-child(2) { animation-delay: 0.9s; }
+    .hero-mascot-card:nth-child(3) { animation-delay: 1.8s; }
+    .hero-mascot-card:nth-child(4) { animation-delay: 2.7s; }
 
     .hero-mascot-card img {
       max-height: 145px;
@@ -383,22 +375,22 @@
       object-fit: contain;
     }
 
-    @keyframes floatSoft {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-10px) rotate(1.5deg);
-      }
+    .mascot-bubble {
+      position: absolute;
+      top: -12px;
+      right: -8px;
+      z-index: 3;
     }
 
-    /* ==========================================================================
-       SECTION LES CRÉATURES (8 PERSONNAGES)
-       ========================================================================== */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Section Les Créatures */
     .creatures-section {
       padding: 80px 0;
       background-color: var(--bg-cream-alt);
-      border-top: var(--border-thick);
       border-bottom: var(--border-thick);
     }
 
@@ -409,6 +401,7 @@
     }
 
     .creature-card {
+      position: relative;
       background-color: var(--white);
       border: var(--border-thick);
       border-radius: var(--radius-md);
@@ -421,8 +414,13 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .creature-card:hover {
-      transform: translateY(-6px);
+    .creature-card:nth-child(odd):hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 8px 10px 0px var(--ink);
+    }
+
+    .creature-card:nth-child(even):hover {
+      transform: translateY(-6px) rotate(1deg);
       box-shadow: 8px 10px 0px var(--ink);
     }
 
@@ -430,7 +428,7 @@
       width: 100%;
       height: 185px;
       background-color: var(--bg-cream);
-      border: 2px dashed rgba(30, 30, 36, 0.22);
+      border: 2px dashed rgba(30, 30, 36, 0.24);
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
@@ -447,34 +445,23 @@
     }
 
     .creature-card:hover .creature-img-box img {
-      transform: scale(1.07) rotate(-2deg);
+      transform: scale(1.08);
     }
 
-    .creature-name {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
+    .creature-name { font-size: 1.35rem; margin-bottom: 6px; }
 
     .creature-tag {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: #555566;
+      color: #4E4E5E;
       margin-bottom: 16px;
       flex-grow: 1;
     }
 
-    .creature-btn {
-      width: 100%;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-    }
+    .creature-btn { width: 100%; padding: 10px 14px; font-size: 0.95rem; }
 
-    /* ==========================================================================
-       SECTION AFFICHES & AVIS DE RECHERCHE (WANTED)
-       ========================================================================== */
-    .wanted-section {
-      padding: 85px 0;
-    }
+    /* Section Affiches Wanted */
+    .wanted-section { padding: 85px 0; }
 
     .wanted-grid {
       display: grid;
@@ -493,11 +480,8 @@
       transition: transform 0.2s ease;
     }
 
-    .wanted-card:hover {
-      transform: translateY(-5px);
-    }
+    .wanted-card:hover { transform: translateY(-5px); }
 
-    /* Cadre vertical strict avec object-fit: contain pour zéro coupure */
     .poster-frame {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -526,9 +510,7 @@
       margin-top: auto;
     }
 
-    .wanted-title {
-      font-size: 1.18rem;
-    }
+    .wanted-title { font-size: 1.18rem; }
 
     .wanted-badge {
       background-color: var(--yellow);
@@ -541,9 +523,7 @@
       white-space: nowrap;
     }
 
-    /* ==========================================================================
-       SECTION CAHIERS & LIVRES
-       ========================================================================== */
+    /* Section Cahiers & Livres */
     .books-section {
       padding: 85px 0;
       background-color: var(--bg-cream-alt);
@@ -588,7 +568,6 @@
       object-fit: contain;
     }
 
-    /* Visuel illustré du carnet "Mes recettes à croquer" */
     .recipe-notebook-visual {
       width: 100%;
       height: 100%;
@@ -602,7 +581,6 @@
       justify-content: center;
       padding: 20px;
       text-align: center;
-      position: relative;
     }
 
     .recipe-notebook-visual img {
@@ -635,16 +613,8 @@
       box-shadow: 2px 2px 0px var(--ink);
     }
 
-    .book-card h3 {
-      font-size: 1.55rem;
-      margin-bottom: 10px;
-    }
-
-    .book-card p {
-      font-weight: 700;
-      color: #464655;
-      margin-bottom: 20px;
-    }
+    .book-card h3 { font-size: 1.55rem; margin-bottom: 10px; }
+    .book-card p { font-weight: 700; color: #464655; margin-bottom: 20px; }
 
     .book-features {
       list-style: none;
@@ -660,12 +630,8 @@
       gap: 8px;
     }
 
-    /* ==========================================================================
-       BANDEAU JEU DE CARTES (FOND VIOLET)
-       ========================================================================== */
-    .cardgame-section {
-      padding: 85px 0;
-    }
+    /* Bandeau Jeu de Cartes (Fond violet) */
+    .cardgame-section { padding: 85px 0; }
 
     .cardgame-banner {
       background-color: var(--purple);
@@ -678,8 +644,6 @@
       grid-template-columns: 1.2fr 0.8fr;
       gap: 36px;
       align-items: center;
-      position: relative;
-      overflow: hidden;
     }
 
     .cardgame-badge {
@@ -716,7 +680,7 @@
     }
 
     .game-perk {
-      background-color: rgba(255, 255, 255, 0.14);
+      background-color: rgba(255, 255, 255, 0.15);
       border: 2px solid var(--white);
       border-radius: var(--radius-pill);
       padding: 7px 15px;
@@ -728,7 +692,6 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
       min-height: 260px;
     }
 
@@ -745,7 +708,6 @@
       align-items: center;
       justify-content: space-between;
       color: var(--ink);
-      position: relative;
     }
 
     .playing-card-mock.card-back {
@@ -776,12 +738,8 @@
       padding: 2px 12px;
     }
 
-    /* ==========================================================================
-       SECTION BOUTIQUES & FOOTER
-       ========================================================================== */
-    .shops-section {
-      padding: 0 0 85px;
-    }
+    /* Boutiques intégrées dans l'univers */
+    .shops-section { padding: 0 0 85px; }
 
     .shops-grid {
       display: grid;
@@ -801,20 +759,11 @@
       gap: 20px;
     }
 
-    .shop-box.spreadshop-box {
-      background-color: #FFF4D2;
-    }
+    .shop-box.spreadshop-box { background-color: #FFF4D2; }
+    .shop-box h3 { font-size: 1.65rem; margin-bottom: 8px; }
+    .shop-box p { font-weight: 700; color: #464655; }
 
-    .shop-box h3 {
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-    }
-
-    .shop-box p {
-      font-weight: 700;
-      color: #464655;
-    }
-
+    /* Footer */
     .site-footer {
       background-color: var(--ink);
       color: var(--bg-cream);
@@ -862,9 +811,7 @@
       transition: color 0.15s ease;
     }
 
-    .footer-links a:hover {
-      color: var(--yellow);
-    }
+    .footer-links a:hover { color: var(--yellow); }
 
     .footer-bottom {
       border-top: 2px solid rgba(255, 255, 255, 0.14);
@@ -879,47 +826,18 @@
       font-weight: 700;
     }
 
-    /* ==========================================================================
-       RESPONSIVE (TABLETTES & MOBILES)
-       ========================================================================== */
     @media (max-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-desc {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .creatures-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .wanted-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .cardgame-banner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .game-perks {
-        justify-content: center;
-      }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .creatures-grid { grid-template-columns: repeat(2, 1fr); }
+      .wanted-grid { grid-template-columns: repeat(2, 1fr); }
+      .cardgame-banner { grid-template-columns: 1fr; text-align: center; }
+      .game-perks { justify-content: center; }
     }
 
     @media (max-width: 768px) {
-      .mobile-toggle {
-        display: inline-flex;
-      }
-
+      .mobile-toggle { display: inline-flex; }
       .nav-menu {
         display: none;
         position: absolute;
@@ -933,58 +851,30 @@
         gap: 16px;
         box-shadow: var(--shadow-md);
       }
-
-      .nav-menu.is-open {
-        display: flex;
-      }
-
-      .nav-cta {
-        padding: 8px 14px;
-        font-size: 0.9rem;
-      }
-
-      .books-grid,
-      .shops-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cardgame-banner {
-        padding: 34px 22px;
-      }
+      .nav-menu.is-open { display: flex; }
+      .nav-cta { padding: 8px 14px; font-size: 0.9rem; }
+      .books-grid, .shops-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cardgame-banner { padding: 34px 22px; }
     }
 
     @media (max-width: 520px) {
-      .creatures-grid,
-      .wanted-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-stage {
-        padding: 18px;
-        min-height: 340px;
-      }
-
-      .hero-mascot-card {
-        height: 145px;
-      }
+      .creatures-grid, .wanted-grid { grid-template-columns: 1fr; }
+      .hero-stage { padding: 18px; min-height: 340px; }
+      .hero-mascot-card { height: 145px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       BARRE DE NAVIGATION
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-wrapper">
-      <a href="#accueil" class="brand-logo" aria-label="Accueil Les FILOOS">
+      <a href="index.html" class="brand-logo" aria-label="Accueil Les FILOOS">
         <img src="logo.png" alt="Logo officiel Les FILOOS™" />
       </a>
 
       <nav aria-label="Navigation principale">
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#accueil" class="nav-link">Accueil</a></li>
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
           <li><a href="#creatures" class="nav-link">Les Créatures</a></li>
           <li><a href="#wanted" class="nav-link">Affiches Wanted</a></li>
           <li><a href="#livres" class="nav-link">Cahiers &amp; Livres</a></li>
@@ -994,17 +884,13 @@
 
       <div class="nav-actions">
         <a href="boutique.html" class="btn btn-orange nav-cta">Boutique 🛍️</a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          ☰
-        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ======================================================================
-         BANNIÈRE D'ACCUEIL (HERO)
-         ====================================================================== -->
+    <!-- Hero -->
     <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -1023,36 +909,47 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="boutique.html" class="btn btn-orange">
-              Explorer la boutique →
-            </a>
-            <a href="#creatures" class="btn btn-yellow">
-              Rencontrer les créatures 👀
-            </a>
+            <a href="boutique.html" class="btn btn-orange">Explorer la boutique →</a>
+            <a href="#creatures" class="btn btn-yellow">Rencontrer les créatures 👀</a>
           </div>
         </div>
 
-        <!-- 4 créatures vedettes qui flottent doucement -->
         <div class="hero-stage" aria-label="Créatures vedettes Les FILOOS">
           <div class="hero-mascot-card">
+            <span class="comic-bubble mascot-bubble">Crousti !</span>
             <img src="frite.png" alt="Filoo Frite" />
           </div>
           <div class="hero-mascot-card">
+            <span class="comic-bubble mascot-bubble">Pouf !</span>
             <img src="magicien.png" alt="Filoo Magicien" />
           </div>
           <div class="hero-mascot-card">
+            <span class="comic-bubble mascot-bubble">Bzzz !</span>
             <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
           </div>
           <div class="hero-mascot-card">
+            <span class="comic-bubble mascot-bubble">Plouf !</span>
             <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION LES CRÉATURES (GRILLE DES 8 PERSONNAGES)
-         ====================================================================== -->
+    <!-- Bandeau BD défilant -->
+    <div class="comic-marquee" aria-hidden="true">
+      <div class="comic-marquee-track">
+        <span>★ LES FILOOS™ — DESSINÉ EN FRANCE</span>
+        <span>🍟 CARNET « MES RECETTES À CROQUER » (1 À 5 FRITES)</span>
+        <span>🃏 JEU DE CARTES EN LIGNE 100 % GRATUIT</span>
+        <span>🕵️ AFFICHES WANTED &amp; T-SHIRTS</span>
+        <span>★ LES FILOOS™ — DESSINÉ EN FRANCE</span>
+        <span>🍟 CARNET « MES RECETTES À CROQUER » (1 À 5 FRITES)</span>
+        <span>🃏 JEU DE CARTES EN LIGNE 100 % GRATUIT</span>
+        <span>🕵️ AFFICHES WANTED &amp; T-SHIRTS</span>
+      </div>
+    </div>
+
+    <!-- Section Les Créatures -->
     <section id="creatures" class="creatures-section">
       <div class="container">
         <div class="section-header">
@@ -1065,92 +962,82 @@
         </div>
 
         <div class="creatures-grid">
-          <!-- 1. Frite -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="frite.png" alt="Filoo Frite" />
             </div>
             <h3 class="creature-name">Filoo Frite</h3>
             <p class="creature-tag">Croustillant et toujours prêt pour la fête !</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=frite" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 2. Abeille -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="abeille_aplat_5000.png" alt="Filoo Abeille" />
             </div>
             <h3 class="creature-name">Filoo Abeille</h3>
             <p class="creature-tag">Bzzz ! Toujours à fond pour récolter la bonne humeur.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=abeille" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 3. Magicien -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="magicien.png" alt="Filoo Magicien" />
             </div>
             <h3 class="creature-name">Filoo Magicien</h3>
             <p class="creature-tag">Abracadabra ! Spécialiste des tours farfelus.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=magicien" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 4. Crabe -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="crabe_aplat_5000.png" alt="Filoo Crabe" />
             </div>
             <h3 class="creature-name">Filoo Crabe</h3>
             <p class="creature-tag">Il marche de travers mais garde toujours le sourire.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=crabe" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 5. Bonhomme de neige -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="bonhomme_neige_aplat_5000.png" alt="Filoo Bonhomme de neige" />
             </div>
             <h3 class="creature-name">Filoo Neige</h3>
             <p class="creature-tag">Frais comme un gardon, même au milieu de l'été.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=neige" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 6. Poireau -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="poireau_aplat_5000.png" alt="Filoo Poireau" />
             </div>
             <h3 class="creature-name">Filoo Poireau</h3>
             <p class="creature-tag">La star vitaminée du potager des Filoos.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=poireau" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 7. Renne -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="renne_aplat_5000.png" alt="Filoo Renne" />
             </div>
             <h3 class="creature-name">Filoo Renne</h3>
             <p class="creature-tag">Toujours partant pour livrer des cadeaux rigolos.</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=renne" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
 
-          <!-- 8. Sous-marin -->
           <article class="creature-card">
             <div class="creature-img-box">
               <img src="sous_marin_aplat_5000.png" alt="Filoo Sous-marin" />
             </div>
             <h3 class="creature-name">Filoo Sous-marin</h3>
             <p class="creature-tag">Cap sur les profondeurs avec son périscope grand ouvert !</p>
-            <a href="boutique.html" class="btn btn-yellow creature-btn">Voir en boutique →</a>
+            <a href="boutique.html?perso=sousmarin" class="btn btn-yellow creature-btn">Voir en boutique →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION AFFICHES & AVIS DE RECHERCHE (WANTED)
-         ====================================================================== -->
+    <!-- Section Affiches Wanted -->
     <section id="wanted" class="wanted-section">
       <div class="container">
         <div class="section-header">
@@ -1163,7 +1050,6 @@
         </div>
 
         <div class="wanted-grid">
-          <!-- Affiche 1 : Magicien -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="magicien_mockup.jpg" alt="Affiche Filoo Magicien" />
@@ -1174,7 +1060,6 @@
             </div>
           </article>
 
-          <!-- Affiche 2 : Wanted Frite -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="wanted_frite_redbubble.jpg" alt="Avis de recherche Wanted Filoo Frite" />
@@ -1185,7 +1070,6 @@
             </div>
           </article>
 
-          <!-- Affiche 3 : Wanted Abeille -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="wanted_abeille_redbubble.jpg" alt="Avis de recherche Wanted Filoo Abeille" />
@@ -1196,7 +1080,6 @@
             </div>
           </article>
 
-          <!-- Affiche 4 : Wanted Crabe -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="wanted_crabe_redbubble.jpg" alt="Avis de recherche Wanted Filoo Crabe" />
@@ -1207,7 +1090,6 @@
             </div>
           </article>
 
-          <!-- Affiche 5 : Wanted Lion -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="wanted_lion_redbubble.jpg" alt="Avis de recherche Wanted Filoo Lion" />
@@ -1218,7 +1100,6 @@
             </div>
           </article>
 
-          <!-- Affiche 6 : Wanted Sous-marin -->
           <article class="wanted-card">
             <div class="poster-frame">
               <img src="wanted_sousmarin_redbubble.jpg" alt="Avis de recherche Wanted Filoo Sous-marin" />
@@ -1232,9 +1113,7 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION CAHIERS & LIVRES
-         ====================================================================== -->
+    <!-- Section Cahiers & Livres -->
     <section id="livres" class="books-section">
       <div class="container">
         <div class="section-header">
@@ -1247,7 +1126,6 @@
         </div>
 
         <div class="books-grid">
-          <!-- Livre 1 : Cahier Citrouille Automne & Coloriages -->
           <article class="book-card">
             <div>
               <div class="book-cover-wrapper">
@@ -1264,19 +1142,16 @@
                 <li>✨ Développe la motricité fine et l'imagination</li>
               </ul>
             </div>
-            <a href="boutique.html" class="btn btn-orange">Découvrir nos éditions →</a>
+            <a href="boutique.html?cat=livres" class="btn btn-orange">Découvrir nos éditions →</a>
           </article>
 
-          <!-- Livre 2 : Carnet "Mes recettes à croquer" -->
           <article class="book-card">
             <div>
               <div class="book-cover-wrapper">
                 <div class="recipe-notebook-visual">
                   <img src="frite.png" alt="Mascotte Filoo Frite du carnet de recettes" />
                   <div class="recipe-notebook-title">Mes recettes à croquer</div>
-                  <div class="fries-rating-pill">
-                    Noté de 1 à 5 frites : 🍟🍟🍟🍟🍟
-                  </div>
+                  <div class="fries-rating-pill">Noté de 1 à 5 frites : 🍟🍟🍟🍟🍟</div>
                 </div>
               </div>
               <h3>Carnet « Mes recettes à croquer »</h3>
@@ -1290,15 +1165,13 @@
                 <li>🎁 Idée cadeau originale pour petits et grands gourmands</li>
               </ul>
             </div>
-            <a href="boutique.html" class="btn btn-yellow">Voir dans la boutique →</a>
+            <a href="boutique.html?cat=livres" class="btn btn-yellow">Voir dans la boutique →</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         BANDEAU JEU DE CARTES EN LIGNE GRATUIT (FOND VIOLET)
-         ====================================================================== -->
+    <!-- Bandeau Jeu de Cartes -->
     <section id="jeu-de-cartes" class="cardgame-section">
       <div class="container">
         <div class="cardgame-banner">
@@ -1335,17 +1208,15 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         BOUTIQUES OFFICIELLES
-         ====================================================================== -->
+    <!-- Boutiques -->
     <section id="boutiques" class="shops-section">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Boutiques Officielles</span>
           <h2 class="section-title">Où adopter tes FILOOS ?</h2>
           <p class="section-subtitle">
-            Choisis ta boutique préférée selon tes envies : vêtements et accessoires sur Spreadshop ou
-            affiches, stickers et papeterie sur Redbubble.
+            Parcours le catalogue sur notre page boutique dédiée ou rejoins directement nos boutiques
+            officielles Spreadshop et Redbubble.
           </p>
         </div>
 
@@ -1354,7 +1225,7 @@
             <div>
               <h3>👕 Boutique Vêtements &amp; Accessoires</h3>
               <p>
-                Retrouve notre sélection officielle sur notre boutique intégrée et sur Spreadshop
+                Retrouve notre sélection officielle sur notre page boutique et sur Spreadshop
                 (<strong>lesfiloos.myspreadshop.fr</strong>) : t-shirts enfants et adultes, sweats,
                 tote-bags, mugs et gourdes.
               </p>
@@ -1386,9 +1257,6 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       PIED DE PAGE (FOOTER)
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1403,7 +1271,7 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul class="footer-links">
-            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="index.html">Accueil</a></li>
             <li><a href="#creatures">Les Créatures</a></li>
             <li><a href="#wanted">Affiches Wanted</a></li>
             <li><a href="#livres">Cahiers &amp; Livres</a></li>
@@ -1429,7 +1297,6 @@
     </div>
   </footer>
 
-  <!-- Script léger uniquement pour le menu mobile -->
   <script>
     const mobileToggle = document.getElementById('mobileToggle');
     const navMenu = document.getElementById('navMenu');
