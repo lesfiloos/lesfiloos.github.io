@@ -3,15 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Les FILOOS™ — Des petites créatures rigolotes aux grands yeux</title>
-  <meta name="description" content="Les FILOOS™ : des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France. Affiches, livres et cahiers de coloriage, vêtements et coloriages gratuits à imprimer." />
-  <meta property="og:title" content="Les FILOOS™ — Des créatures aux grands yeux" />
+  <title>Les FILOOS™ – Coloriages gratuits, livres de coloriage, affiches et vêtements</title>
+  <meta name="description" content="Les FILOOS™, créatures rigolotes aux grands yeux dessinées en France par l’illustrateur Li Ly : coloriages gratuits à imprimer, livre de coloriage enfant dès 3 ans, affiches, carnets et vêtements." />
+  <meta property="og:title" content="Les FILOOS™ – Coloriages gratuits, affiches et vêtements illustrés" />
+  <meta property="og:site_name" content="Les FILOOS™" />
+  <meta property="og:locale" content="fr_FR" />
   <meta property="og:description" content="Affiches, livres de coloriage, vêtements et coloriages gratuits. Imaginé et dessiné en France." />
   <meta property="og:image" content="https://lesfiloos.com/wanted_frite_redbubble.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lesfiloos.com/" />
   <meta name="theme-color" content="#FFD13B" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lesfiloos.com/#marque",
+   "name": "Les FILOOS",
+   "url": "https://lesfiloos.com/",
+   "logo": "https://lesfiloos.com/logo.png",
+   "email": "contact@lesfiloos.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Li Ly",
+    "jobTitle": "Illustrateur"
+   },
+   "sameAs": [
+    "https://www.facebook.com/LesFiloos",
+    "https://www.pinterest.com/lesfiloos",
+    "https://lesfiloos.myspreadshop.fr",
+    "https://www.redbubble.com/fr/people/lesfiloos/shop"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lesfiloos.com/#site",
+   "url": "https://lesfiloos.com/",
+   "name": "Les FILOOS",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://lesfiloos.com/#marque"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "Les FILOOS – Livre de coloriage Vol. 1",
+   "author": {
+    "@type": "Person",
+    "name": "Li Ly"
+   },
+   "inLanguage": "fr",
+   "image": "https://lesfiloos.com/livre_coloriage_mockup.jpg",
+   "description": "Livre de coloriage pour enfants dès 3 ans : des créatures aux contours épais et des mini-jeux, à qui l’enfant invente un nom.",
+   "url": "https://amzn.eu/d/0caJP4HR",
+   "publisher": {
+    "@id": "https://lesfiloos.com/#marque"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "Les FILOOS – Mes recettes à croquer",
+   "author": {
+    "@type": "Person",
+    "name": "Li Ly"
+   },
+   "inLanguage": "fr",
+   "image": "https://lesfiloos.com/carnet_recettes_mockup.jpg",
+   "description": "Carnet de recettes à remplir soi-même, avec une note gourmande de 1 à 5 frites.",
+   "url": "https://amzn.eu/d/0eixgVoC",
+   "publisher": {
+    "@id": "https://lesfiloos.com/#marque"
+   }
+  }
+ ]
+}
+  </script>
   <link rel="icon" href="frite.png" />
+  <link rel="canonical" href="https://lesfiloos.com/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -185,14 +254,18 @@
     .g-img img+img{background:var(--yellow);margin-left:-26px;transform:rotate(7deg) translateY(6px)}
 
     /* Boutiques */
-    .shops{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-    .shop{border-radius:28px;padding:40px 40px;display:flex;flex-direction:column;gap:12px;min-height:0;transition:transform .35s}
+    .shops{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:50px}
+    .shop{position:relative;border-radius:28px;padding:60px 44px 40px;display:flex;flex-direction:column;gap:12px;transition:transform .35s}
     .shop:hover{transform:translateY(-4px)}
-    .shop.s1{background:var(--yellow)}
-    .shop.s2{background:var(--purple);color:#fff}
-    .shop .eyebrow{color:inherit;opacity:.7}
+    .shop.s1{background:#FFF3C4}
+    .shop.s2{background:#ECE5FF}
+    .shop .tag{align-self:flex-start;font-family:var(--f-title);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+    .shop.s1 .tag{background:#F2C230;color:var(--ink)}
+    .shop.s2 .tag{background:var(--purple);color:#fff}
     .shop h3{font-size:2rem}
-    .shop p{font-weight:600;opacity:.85;max-width:36ch}
+    .shop p{font-weight:600;color:var(--soft);max-width:34ch}
+    .shop .peek{position:absolute;right:30px;top:-62px;width:150px;height:auto;filter:drop-shadow(0 12px 16px rgba(60,40,10,.18));transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+    .shop:hover .peek{transform:translateY(-8px) rotate(-6deg)}
     .shop .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:14px}
 
     /* Pied de page */
@@ -279,7 +352,11 @@
       .creature p{display:none}
       .badge{top:10px;left:10px;font-size:.62rem}
       .book .cover{min-height:0;padding:36px}
-      .book .body,.shop{padding:30px 26px}
+      .book .body{padding:30px 26px}
+      .shop{padding:52px 24px 28px}
+      .shop .peek{width:96px;top:-38px;right:18px}
+      .shop h3{font-size:1.6rem}
+      .shops{gap:48px;padding-top:30px}
       .feature img{max-height:300px}
       .stage{max-width:300px}
       .book .cover.photo img{height:240px}
@@ -292,7 +369,6 @@
       .fgrid{grid-template-columns:1fr 1fr;gap:28px 20px}
       .fgrid>div:first-child{grid-column:1 / -1}
       .musee .art img{max-height:280px}
-      .shop .row .btn-line{display:none}
       .announce{font-size:.85rem}
       .fbottom{justify-content:center;text-align:center}
       .nav{height:76px}.brand img{height:46px}.menu{inset:76px 0 auto 0}
@@ -330,7 +406,7 @@
         <div class="reveal">
           <span class="eyebrow">Coloriages · Affiches · Vêtements</span>
           <h1>Des petites créatures aux <em>grands yeux</em>.</h1>
-          <p class="lead">Les FILOOS™, ce sont des bouilles rigolotes à colorier, à porter, à accrocher au mur… et même à jouer.</p>
+          <p class="lead">Les FILOOS™, ce sont des bouilles rigolotes à retrouver en coloriages gratuits à imprimer, en livre de coloriage pour enfants, en affiches et sur des vêtements.</p>
           <div class="hero-btns">
             <a href="boutique.html" class="btn btn-dark">Explorer la boutique <span class="arrow">→</span></a>
             <a href="#creatures" class="btn btn-line">Rencontrer la bande</a>
@@ -481,16 +557,18 @@
         </div>
         <div class="shops">
           <div class="shop s1 reveal">
-            <span class="eyebrow">Spreadshop</span>
+            <img class="peek" src="frite.png" alt="" loading="lazy" width="800" height="800" />
+            <span class="tag">Spreadshop</span>
             <h3>Vêtements &amp; accessoires</h3>
             <p>T-shirts enfants et adultes, sweats, tote-bags, mugs et gourdes.</p>
-            <div class="row"><a href="boutique.html" class="btn btn-dark">Ouvrir la boutique <span class="arrow">→</span></a><a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="noopener" class="btn btn-line">Spreadshop</a></div>
+            <div class="row"><a href="boutique.html" class="btn btn-dark">Voir les vêtements <span class="arrow">→</span></a></div>
           </div>
           <div class="shop s2 reveal">
-            <span class="eyebrow">Redbubble</span>
+            <img class="peek" src="abeille_aplat_5000.png" alt="" loading="lazy" width="800" height="800" />
+            <span class="tag">Redbubble</span>
             <h3>Affiches &amp; stickers</h3>
             <p>Avis de recherche, affiches, toiles, autocollants, coques et carnets.</p>
-            <div class="row"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener" class="btn btn-light">Voir sur Redbubble <span class="arrow">→</span></a></div>
+            <div class="row"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="noopener" class="btn btn-dark">Voir les affiches <span class="arrow">→</span></a></div>
           </div>
         </div>
       </div>
