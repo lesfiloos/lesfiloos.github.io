@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Boutique officielle Les FILOOS™ – T-shirts, sweats, mugs et accessoires</title>
-  <meta name="description" content="La boutique officielle Les FILOOS™ : t-shirts enfants et adultes, sweats, tabliers, mugs et tote-bags avec les créatures aux grands yeux, imprimés à la demande." />
+  <title>Boutique officielle Les FILOOS™ – Tabliers, sweat de Noël, stickers et magnets</title>
+  <meta name="description" content="La boutique officielle Les FILOOS™ : tabliers de cuisine, sweat et tablier de Noël, stickers et magnets avec les créatures aux grands yeux, imprimés à la demande." />
   <meta property="og:title" content="Boutique officielle Les FILOOS™" />
-  <meta property="og:description" content="Affiches, livres de coloriage, vêtements et coloriages gratuits. Imaginé et dessiné en France." />
+  <meta property="og:description" content="Tabliers, sweat de Noël, stickers et magnets Les FILOOS™, imprimés à la demande. Imaginé et dessiné en France." />
   <meta property="og:image" content="https://lesfiloos.com/wanted_frite_redbubble.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lesfiloos.com/boutique.html" />
@@ -233,14 +233,40 @@
     .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
     .chips a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem;transition:border-color .2s,background .2s}
     .chips a:hover{border-color:var(--ink)}
-    .shop-frame{min-height:520px;margin-inline:-24px}
-    .shop-frame .loading{display:grid;place-items:center;align-content:center;min-height:460px;color:var(--soft);font-weight:700;text-align:center;gap:16px}
-    .shop-frame .loading img{width:110px;animation:float 3s ease-in-out infinite}
+    .shop-sec{padding:30px 0 40px}
+    .shop-sec .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+    .shop-sec .head h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-top:10px}
+    .shop-sec .head p{color:var(--soft);font-weight:600;max-width:42ch}
+    .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .prod{display:block}
+    .prod .pimg{position:relative;background:var(--sand);border-radius:22px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+    .prod .pimg img{width:86%;height:86%;object-fit:contain;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+    .prod:hover .pimg img{transform:scale(1.06) rotate(-2deg)}
+    .prod .badge{position:absolute;top:12px;left:12px;z-index:1;font-family:var(--f-title);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--purple);color:#fff;border-radius:999px;padding:5px 11px}
+    .prod .ptype{display:block;margin-top:14px;font-size:.85rem;font-weight:800;color:var(--soft)}
+    .prod h3{font-size:1.15rem;margin-top:2px}
+    .prod .price{display:block;margin-top:4px;font-weight:800;color:var(--purple)}
+    .creas{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .crea{display:grid;grid-template-columns:96px 1fr auto;gap:22px;align-items:center;background:var(--bg);border-radius:24px;padding:20px 26px;transition:transform .3s}
+    .crea:hover{transform:translateY(-4px)}
+    .crea img{width:96px;height:96px;object-fit:contain}
+    .crea img.poster-img{object-fit:cover;border-radius:8px;width:76px;height:96px;margin-inline:auto;box-shadow:0 6px 14px rgba(60,40,10,.18)}
+    .crea h3{font-size:1.35rem}
+    .crea span{color:var(--soft);font-weight:600;font-size:.92rem}
+    .crea .go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:800;color:var(--ink);transition:background .2s,color .2s}
+    .crea:hover .go{background:var(--ink);color:#fff}
+    .cta{display:grid;grid-template-columns:110px 1fr auto;gap:28px;align-items:center;margin-top:48px;padding:28px 36px;border-radius:28px;background:#FFF3C4}
+    .cta img{width:110px}
+    .cta h3{font-size:1.6rem}
+    .cta p{color:var(--soft);font-weight:600}
+    @media (max-width:1050px){.prods{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:900px){.creas{grid-template-columns:1fr}.cta{grid-template-columns:80px 1fr;padding:24px}.cta img{width:80px}.cta .btn{grid-column:1 / -1;justify-self:start}.shop-sec .head{flex-direction:column;align-items:flex-start}}
+    @media (max-width:640px){.prods{grid-template-columns:repeat(2,1fr);gap:16px}.prod h3{font-size:1rem}.crea{grid-template-columns:70px 1fr auto;gap:14px;padding:16px}.crea img{width:70px;height:70px}.crea img.poster-img{width:56px;height:72px}.crea h3{font-size:1.1rem}}
     .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
     .trust div{padding:26px;border-radius:22px;background:var(--sand)}
     .trust b{display:block;font-family:var(--f-title);font-weight:600;font-size:1.15rem;margin-bottom:4px}
     .trust span{color:var(--soft);font-weight:600;font-size:.95rem}
-    @media (max-width:900px){.trust{grid-template-columns:1fr}.shop-frame{margin-inline:-16px}}
+    @media (max-width:900px){.trust{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -254,7 +280,7 @@
           <li><a href="index.html#affiches">Affiches</a></li>
           <li><a href="index.html#livres">Livres</a></li>
           <li><a href="index.html#jeu">Jeu</a></li>
-          <li><a href="#boutique">Boutique</a></li>
+          <li><a href="#coups-de-coeur">Boutique</a></li>
         </ul>
       </nav>
       <div class="nav-right">
@@ -269,32 +295,81 @@
       <div class="wrap reveal">
         <span class="eyebrow">Boutique officielle</span>
         <h1>Adopte un <em>FILOO</em>.</h1>
-        <p class="lead">T-shirts, sweats, tabliers, mugs, tote-bags et accessoires, imprimés à la demande en Europe.</p>
+        <p class="lead">Tabliers, sweat de Noël, stickers et magnets aux couleurs des FILOOS™, imprimés à la demande en Europe.</p>
         <div class="chips">
-          <a href="#boutique">Vêtements</a>
-          <a href="#boutique">Mugs &amp; maison</a>
-          <a href="#boutique">Accessoires</a>
+          <a href="#coups-de-coeur">Coups de cœur</a>
+          <a href="#creatures">Par créature</a>
           <a href="#redbubble">Affiches &amp; stickers</a>
         </div>
       </div>
     </section>
 
-    <section id="boutique" style="padding-bottom:40px">
+    <section id="coups-de-coeur" class="shop-sec">
       <div class="wrap">
-        <div class="shop-frame reveal">
-          <!-- Boutique Spreadshop intégrée -->
-          <div id="myShop">
-            <div class="loading">
-              <img src="frite.png" alt="" width="800" height="800" />
-              <div>La boutique se charge…<br /><a href="https://lesfiloos.myspreadshop.fr" class="link" style="color:var(--purple)">Ouvrir la boutique Spreadshop <span class="arrow">→</span></a></div>
-            </div>
-          </div>
+        <div class="head reveal">
+          <div><span class="eyebrow">Spreadshop</span><h2>Nos coups de cœur</h2></div>
+          <a href="https://lesfiloos.myspreadshop.fr/all" target="_blank" rel="noopener" class="btn btn-line">Tous les produits <span class="arrow">→</span></a>
+        </div>
+        <div class="prods">
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petit+bonhomme+de+neige+kawaii+mignon+noel-A6b0c010c37575d6cdba1aaa8" target="_blank" rel="noopener">
+            <div class="pimg"><span class="badge">Noël</span><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T5058A1265PA11123PT17X18Y34D360952076W20392H27175/views/1,width=500,height=500.png" alt="Tablier de Noël Les FILOOS Bonhomme de neige" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Tablier de Noël</span><h3>Bonhomme de neige</h3><span class="price">24,49 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petit+bonhomme+de+neige+kawaii+mignon+noel-A6b0c010c37575d6cdba1aaa8" target="_blank" rel="noopener">
+            <div class="pimg"><span class="badge">Noël</span><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T4914A1265PA11118PT17X85Y1D360952076W20048H26716/views/1,width=500,height=500.png" alt="Sweat de Noël bio unisexe Les FILOOS Bonhomme de neige" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Sweat de Noël bio unisexe</span><h3>Bonhomme de neige</h3><span class="price">40,99 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petite+frite+mignonne+kawaii+humour+gourmand-A6b0c06020c7b0c430869c21d" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T141A5PA6264PT17X4Y28D360952324W24237H24237/views/1,width=500,height=500.png" alt="Tablier de cuisine Les FILOOS La Frite" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Tablier de cuisine</span><h3>La Frite</h3><span class="price">22,99 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/wanted+la+frite+humour+ketchup+mignon-A6b0ac29ec4712a6803c0f6d0" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T141A5PA6264PT17X15Y3D360941705W21897H29195/views/1,width=500,height=500.png" alt="Tablier de cuisine Les FILOOS Wanted La Frite" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Tablier de cuisine</span><h3>Wanted La Frite</h3><span class="price">22,99 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petite+abeille+mignonne+kawaii+humour+miel+nature-A6b0bfc960c7b0c43083fad45" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T141A17PA6264PT17X13Y35D360951741W22750H22750/views/1,width=500,height=500.png" alt="Tablier de cuisine Les FILOOS L'Abeille" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Tablier de cuisine</span><h3>L'Abeille</h3><span class="price">22,99 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petite+frite+mignonne+kawaii+humour+gourmand-A6b0c06020c7b0c430869c21d" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T1459A839PA4459PT28D360952324W10000H10000/views/1,width=500,height=500.png" alt="Sticker 10 × 10 cm Les FILOOS La Frite" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Sticker 10 × 10 cm</span><h3>La Frite</h3><span class="price">3,49 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petit+bonhomme+de+neige+kawaii+mignon+noel-A6b0c010c37575d6cdba1aaa8" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T1459A839PA4459PT28D360952076W7504H10000/views/1,width=500,height=500.png" alt="Sticker 10 × 10 cm Les FILOOS Bonhomme de neige" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Sticker 10 × 10 cm</span><h3>Bonhomme de neige</h3><span class="price">3,49 €</span>
+          </a>
+          <a class="prod reveal" href="https://lesfiloos.myspreadshop.fr/petite+abeille+mignonne+kawaii+humour+miel+nature-A6b0bfc960c7b0c43083fad45" target="_blank" rel="noopener">
+            <div class="pimg"><img src="https://image.spreadshirtmedia.net/image-server/v1/products/T1600A1PA5077PT10X10Y10D360951741W3829H3829/views/1,width=500,height=500.png" alt="Magnet rond Les FILOOS L'Abeille" loading="lazy" width="500" height="500" /></div>
+            <span class="ptype">Magnet rond</span><h3>L'Abeille</h3><span class="price">5,99 €</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="creatures" class="shop-sec">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><span class="eyebrow">Par créature</span><h2>Choisis ton Filoo</h2></div>
+          <p>Chaque créature existe sur plusieurs produits. Clique pour voir toute sa collection.</p>
+        </div>
+        <div class="creas">
+          <a class="crea reveal" href="https://lesfiloos.myspreadshop.fr/petite+frite+mignonne+kawaii+humour+gourmand-A6b0c06020c7b0c430869c21d" target="_blank" rel="noopener" style="--bg:#FFE1DC"><img src="frite.png" alt="" loading="lazy" width="800" height="800" /><div><h3>La Frite</h3><span>Tablier, sticker et magnet</span></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="crea reveal" href="https://lesfiloos.myspreadshop.fr/petit+bonhomme+de+neige+kawaii+mignon+noel-A6b0c010c37575d6cdba1aaa8" target="_blank" rel="noopener" style="--bg:#DCEFFC"><img src="bonhomme_neige_aplat_5000.png" alt="" loading="lazy" width="800" height="800" /><div><h3>Bonhomme de neige</h3><span>Sweat et tablier de Noël, sticker, magnet</span></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="crea reveal" href="https://lesfiloos.myspreadshop.fr/petite+abeille+mignonne+kawaii+humour+miel+nature-A6b0bfc960c7b0c43083fad45" target="_blank" rel="noopener" style="--bg:#FFF0BC"><img src="abeille_aplat_5000.png" alt="" loading="lazy" width="800" height="800" /><div><h3>L'Abeille</h3><span>Tablier, sticker et magnet</span></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="crea reveal" href="https://lesfiloos.myspreadshop.fr/wanted+la+frite+humour+ketchup+mignon-A6b0ac29ec4712a6803c0f6d0" target="_blank" rel="noopener" style="--bg:#F1E4D6"><img src="wanted_frite_redbubble.jpg" alt="" loading="lazy" width="800" height="800" class="poster-img" /><div><h3>Wanted La Frite</h3><span>Tablier et sticker</span></div><span class="go" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="cta reveal">
+          <img src="frite.png" alt="" loading="lazy" width="800" height="800" />
+          <div><h3>Toute la boutique Spreadshop</h3><p>Personnalise ton produit, choisis ta taille et ta couleur, et commande en toute sécurité.</p></div>
+          <a href="https://lesfiloos.myspreadshop.fr/all" target="_blank" rel="noopener" class="btn btn-dark">Voir toute la boutique <span class="arrow">→</span></a>
         </div>
 
         <div class="trust reveal">
           <div><b>Imprimé à la demande</b><span>Chaque produit est fabriqué pour toi, sans stock ni gaspillage.</span></div>
           <div><b>Dessiné en France</b><span>Toutes les créatures sont imaginées et dessinées à la main.</span></div>
-          <div><b>Paiement sécurisé</b><span>Commande et livraison gérées par Spreadshop.</span></div>
+          <div><b>Paiement sécurisé</b><span>Commande, paiement et livraison gérés par Spreadshop.</span></div>
         </div>
       </div>
     </section>
@@ -338,16 +413,6 @@
       <div class="fbottom"><span>© 2026 Les FILOOS™. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales</a> · Imaginé et dessiné en France</span></div>
     </div>
   </footer>
-  <script>
-    // Garde le titre du site (Spreadshop le remplace au chargement)
-    (function(){
-      var t = document.title;
-      new MutationObserver(function(){ if (document.title !== t) document.title = t; })
-        .observe(document.head, { childList: true, characterData: true, subtree: true });
-    })();
-    var spread_shop_config = { shopName: 'lesfiloos', locale: 'fr_FR', prefix: 'https://lesfiloos.myspreadshop.fr', baseId: 'myShop' };
-  </script>
-  <script src="https://lesfiloos.myspreadshop.fr/shopfiles/shopclient/shopclient.nocache.js"></script>
   <script>
     const burger=document.getElementById('burger'),menu=document.getElementById('menu');
     burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
