@@ -233,14 +233,14 @@
     .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
     .chips a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem;transition:border-color .2s,background .2s}
     .chips a:hover{border-color:var(--ink)}
-    .shop-frame{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;min-height:520px}
+    .shop-frame{min-height:520px;margin-inline:-24px}
     .shop-frame .loading{display:grid;place-items:center;align-content:center;min-height:460px;color:var(--soft);font-weight:700;text-align:center;gap:16px}
     .shop-frame .loading img{width:110px;animation:float 3s ease-in-out infinite}
     .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
     .trust div{padding:26px;border-radius:22px;background:var(--sand)}
     .trust b{display:block;font-family:var(--f-title);font-weight:600;font-size:1.15rem;margin-bottom:4px}
     .trust span{color:var(--soft);font-weight:600;font-size:.95rem}
-    @media (max-width:900px){.trust{grid-template-columns:1fr}.shop-frame{padding:14px}}
+    @media (max-width:900px){.trust{grid-template-columns:1fr}.shop-frame{margin-inline:-16px}}
   </style>
 </head>
 <body>
@@ -339,6 +339,12 @@
     </div>
   </footer>
   <script>
+    // Garde le titre du site (Spreadshop le remplace au chargement)
+    (function(){
+      var t = document.title;
+      new MutationObserver(function(){ if (document.title !== t) document.title = t; })
+        .observe(document.head, { childList: true, characterData: true, subtree: true });
+    })();
     var spread_shop_config = { shopName: 'lesfiloos', locale: 'fr_FR', prefix: 'https://lesfiloos.myspreadshop.fr', baseId: 'myShop' };
   </script>
   <script src="https://lesfiloos.myspreadshop.fr/shopfiles/shopclient/shopclient.nocache.js"></script>
