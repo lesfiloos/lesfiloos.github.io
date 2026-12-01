@@ -66,7 +66,7 @@
     .announce:hover{background:var(--purple-d)}
 
     /* Accueil */
-    .hero{padding:90px 0 110px}
+    .hero{padding:64px 0 84px}
     .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
     .eyebrow{font-family:var(--f-title);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
     .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin:18px 0 22px}
@@ -94,9 +94,9 @@
     @media (max-width:640px){.free{grid-template-columns:110px 1fr;gap:18px;padding:18px}.free p{display:none}}
 
     /* Sections */
-    .block{padding:120px 0}
+    .block{padding:84px 0}
     .sand{background:var(--sand)}
-    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px}
+    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px}
     .head h2{font-size:clamp(2.1rem,4vw,3.2rem);margin-top:12px}
     .head p{color:var(--soft);max-width:44ch;font-weight:600}
 
@@ -111,9 +111,9 @@
     .badge{position:absolute;top:16px;left:16px;font-family:var(--f-title);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:5px 11px}
 
     /* Nouveauté */
-    .feature{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:var(--purple-d);color:#fff;margin-bottom:80px}
-    .feature img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
-    .feature .txt{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+    .feature{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:var(--purple-d);color:#fff;margin-bottom:64px}
+    .feature img{width:100%;height:100%;max-height:460px;object-fit:cover;object-position:center 40%}
+    .feature .txt{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px}
     .feature .eyebrow{color:var(--yellow)}
     .feature h3{font-size:clamp(2rem,3.4vw,2.9rem)}
     .feature p{opacity:.85;font-weight:600;max-width:40ch}
@@ -140,27 +140,21 @@
     .points li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
     .book .btn{margin-top:auto;align-self:flex-start}
 
-    /* Jeu */
-    .game{border-radius:36px;background:var(--ink);color:#fff;padding:80px 72px;display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center;overflow:hidden;position:relative}
-    .game::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--purple);filter:blur(120px);opacity:.55;right:-140px;top:-160px}
+    /* Jeu (bandeau) */
+    .slim{padding-top:0}
+    .game{border-radius:28px;background:var(--ink);color:#fff;padding:34px 44px;display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;overflow:hidden;position:relative}
+    .game::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--purple);filter:blur(110px);opacity:.5;right:-80px;top:-200px}
     .game>*{position:relative}
     .game .eyebrow{color:var(--yellow)}
-    .game h2{font-size:clamp(2.1rem,4vw,3.2rem);margin:14px 0 18px}
-    .game p{opacity:.78;font-weight:600;max-width:44ch}
-    .perks{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 34px;font-weight:700;opacity:.9}
-    .perks li{padding-left:18px;position:relative}
-    .perks li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--yellow)}
-    .cards{position:relative;height:340px}
-    .pcard{position:absolute;width:200px;height:280px;border-radius:20px;background:#fff;padding:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-    .pcard img{width:100%;height:100%;object-fit:contain}
-    .pcard.a{left:10%;top:30px;transform:rotate(-10deg);background:var(--yellow)}
-    .pcard.b{left:42%;top:10px;transform:rotate(8deg)}
-    .cards:hover .pcard.a{transform:rotate(-16deg) translateX(-18px)}
-    .cards:hover .pcard.b{transform:rotate(13deg) translate(18px,-8px)}
+    .game h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:6px 0 6px}
+    .game p{opacity:.78;font-weight:600}
+    .g-img{display:flex}
+    .g-img img{width:92px;height:92px;object-fit:contain;background:#fff;border-radius:18px;padding:10px;transform:rotate(-6deg)}
+    .g-img img+img{background:var(--yellow);margin-left:-26px;transform:rotate(7deg) translateY(6px)}
 
     /* Boutiques */
     .shops{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-    .shop{border-radius:28px;padding:48px 44px;display:flex;flex-direction:column;gap:14px;min-height:280px;transition:transform .35s}
+    .shop{border-radius:28px;padding:40px 40px;display:flex;flex-direction:column;gap:12px;min-height:0;transition:transform .35s}
     .shop:hover{transform:translateY(-4px)}
     .shop.s1{background:var(--yellow)}
     .shop.s2{background:var(--purple);color:#fff}
@@ -170,7 +164,7 @@
     .shop .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:14px}
 
     /* Pied de page */
-    .footer{background:var(--ink);color:#cfcdd6;padding:80px 0 34px}
+    .footer{background:var(--ink);color:#cfcdd6;padding:64px 0 30px}
     .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
     .footer .logo-box{display:inline-block;background:#fff;padding:10px 16px;border-radius:14px;margin-bottom:18px}
     .footer .logo-box img{height:44px;width:auto}
@@ -182,16 +176,16 @@
     .socials a{width:40px;height:40px;border-radius:50%;border:1px solid #4a4855;display:grid;place-items:center;transition:background .2s,border-color .2s}
     .socials a:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
     .socials svg{width:18px;height:18px;fill:currentColor}
-    .fbottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:60px;padding-top:26px;border-top:1px solid #34323d;font-size:.88rem}
+    .fbottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:48px;padding-top:26px;border-top:1px solid #34323d;font-size:.88rem}
 
     .book .cover.photo{padding:0;min-height:0;background:var(--sand)}
-    .book .cover.photo img{max-height:none;width:100%;height:440px;object-fit:cover;border-radius:0;box-shadow:none;transform:none}
+    .book .cover.photo img{max-height:none;width:100%;height:360px;object-fit:cover;border-radius:0;box-shadow:none;transform:none}
     .book:hover .cover.photo img{transform:scale(1.03)}
     .book .cover.photo{overflow:hidden}
-    .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:90px 0 30px}
+    .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:60px 0 26px}
     .sub h3{font-size:1.9rem}
     .sub p{color:var(--soft);font-weight:600}
-    .notebooks{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+    .notebooks{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:860px}
     .nb{display:block}
     .nb .img{position:relative;border-radius:10px 16px 16px 10px;overflow:hidden;box-shadow:0 18px 40px rgba(60,40,10,.18);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
     .nb .img::before{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(to bottom,transparent 0 14px,rgba(40,40,50,.55) 14px 20px,transparent 20px 30px);z-index:1;mix-blend-mode:multiply}
@@ -199,13 +193,18 @@
     .nb:hover .img{transform:translateY(-6px) rotate(-1deg);box-shadow:0 26px 50px rgba(60,40,10,.24)}
     .nb h4{font-size:1.1rem;margin-top:16px;font-weight:600}
     .nb span{color:var(--soft);font-weight:600;font-size:.92rem}
-    .musee{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:100px}
-    .musee .art{background:#2b2418;border-radius:28px;padding:44px;display:grid;place-items:center}
-    .musee .art img{max-height:520px;width:auto;border:10px solid #b08a4a;outline:2px solid #6e5527;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+    .musee{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:64px}
+    .musee .art{background:#2b2418;border-radius:28px;padding:30px;display:grid;place-items:center}
+    .musee .art img{max-height:400px;width:auto;border:10px solid #b08a4a;outline:2px solid #6e5527;box-shadow:0 24px 50px rgba(0,0,0,.45)}
     .musee h3{font-size:clamp(2rem,3.4vw,2.8rem);margin:14px 0 16px}
     .musee p{color:var(--soft);font-weight:600;max-width:40ch;margin-bottom:26px}
     @media (max-width:900px){.musee{grid-template-columns:1fr;gap:34px;margin-top:70px}.sub{flex-direction:column;align-items:flex-start;margin-top:60px}}
-    @media (max-width:640px){.notebooks{grid-template-columns:repeat(3,1fr);gap:12px}.nb h4{font-size:.85rem}.nb span{display:none}.nb .img::before{width:12px}.book .cover.photo img{height:320px}.musee .art{padding:26px}.musee .art img{max-height:360px;border-width:7px}}
+    @media (max-width:640px){.notebooks{grid-template-columns:repeat(3,1fr);gap:12px}.nb h4{font-size:.85rem}.nb span{display:none}.nb .img::before{width:12px}.book .cover.photo img{height:240px}.musee .art{padding:26px}.musee .art img{max-height:360px;border-width:7px}}
+
+    .swipe{display:none;font-size:.85rem;font-weight:800;color:var(--soft);margin-top:-14px;margin-bottom:10px}
+    .totop{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+    .totop.show{opacity:1;transform:none;pointer-events:auto}
+    .totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
     /* Animations */
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -221,30 +220,45 @@
       .menu a::after{display:none}
       .burger{display:block}
       .hero-grid,.feature,.books,.shops,.game,.fgrid{grid-template-columns:1fr}
-      .hero{padding:56px 0 80px}
+      .hero{padding:40px 0 60px}
       .stage{max-width:480px;width:100%;margin:0 auto}
       .head{flex-direction:column;align-items:flex-start}
       .feature .txt{padding:40px 30px}
-      .game{padding:56px 30px}
-      .cards{height:300px;max-width:400px;width:100%;margin:0 auto}
+      .game{grid-template-columns:1fr;text-align:center;justify-items:center;gap:18px;padding:30px 24px}
+      .musee .art img{max-height:340px}
     }
     @media (max-width:640px){
       body{font-size:16px}
       .wrap{width:min(var(--wrap),100% - 32px)}
-      .block{padding:80px 0}
+      .block{padding:56px 0}
+      .slim{padding-top:0}
+      .head{margin-bottom:26px;gap:10px}
       .nav-right .btn{display:none}
       .facts{gap:22px}.facts b{font-size:1.5rem}
-      .creatures{grid-template-columns:repeat(2,1fr);gap:12px}
+      .creatures,.posters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .creatures::-webkit-scrollbar,.posters::-webkit-scrollbar{display:none}
+      .creature{flex:0 0 42%;scroll-snap-align:start}
+      .poster{flex:0 0 58%;scroll-snap-align:start}
+      .swipe{display:block}
       .creature{padding:18px 14px 16px}
       .creature h3{font-size:1.05rem}
       .creature p{display:none}
       .badge{top:10px;left:10px;font-size:.62rem}
-      .posters{grid-template-columns:repeat(2,1fr);gap:18px}
-      .posters .poster:last-child{grid-column:1 / -1;max-width:50%;justify-self:center;width:100%}
       .book .cover{min-height:0;padding:36px}
       .book .body,.shop{padding:30px 26px}
-      .pcard{width:160px;height:224px}
-      .pcard.a{left:4%}.pcard.b{left:42%}
+      .feature img{max-height:300px}
+      .stage{max-width:300px}
+      .book .cover.photo img{height:240px}
+      .feature{margin-bottom:44px}
+      .musee{margin-top:44px;gap:24px}
+      .sub{margin:44px 0 20px}
+      .more{margin-top:28px}
+      .hero .facts{margin-top:32px;padding-top:20px}
+      .footer{padding:48px 0 26px}
+      .fgrid{grid-template-columns:1fr 1fr;gap:28px 20px}
+      .fgrid>div:first-child{grid-column:1 / -1}
+      .musee .art img{max-height:280px}
+      .shop .row .btn-line{display:none}
       .announce{font-size:.85rem}
       .fbottom{justify-content:center;text-align:center}
       .nav{height:76px}.brand img{height:46px}.menu{inset:76px 0 auto 0}
@@ -261,9 +275,9 @@
       <nav aria-label="Navigation principale">
         <ul class="menu" id="menu">
           <li><a href="#creatures">Créatures</a></li>
+          <li><a href="#gratuit">Gratuit</a></li>
           <li><a href="#affiches">Affiches</a></li>
           <li><a href="#livres">Livres</a></li>
-          <li><a href="#gratuit">Gratuit</a></li>
           <li><a href="#jeu">Jeu</a></li>
           <li><a href="#boutiques">Boutiques</a></li>
         </ul>
@@ -302,6 +316,7 @@
           <div><span class="eyebrow">La bande</span><h2>Les créatures</h2></div>
           <p>Chacune a sa bouille et son caractère. Retrouve-les sur nos vêtements, mugs, affiches et accessoires.</p>
         </div>
+        <p class="swipe">Fais glisser pour voir toute la bande →</p>
         <div class="creatures">
           <a href="boutique.html" class="creature reveal" style="--bg:#FFE1DC"><img src="frite.png" alt="Filoo Frite" loading="lazy" width="800" height="800" /><h3>Frite</h3><p>Croustillante et toujours prête pour la fête.</p></a>
           <a href="boutique.html" class="creature reveal" style="--bg:#FFF0BC"><img src="abeille_aplat_5000.png" alt="Filoo Abeille" loading="lazy" width="800" height="800" /><h3>Abeille</h3><p>Toujours à fond pour récolter la bonne humeur.</p></a>
@@ -315,7 +330,36 @@
       </div>
     </section>
 
-    <section class="block" id="affiches">
+    <section class="block" id="gratuit">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><span class="eyebrow">À imprimer gratuitement</span><h2>Coloriages gratuits</h2></div>
+          <p>Télécharge, imprime et colorie. De nouvelles pages arrivent régulièrement.</p>
+        </div>
+        <div class="freebies">
+          <article class="free reveal">
+            <div class="thumb"><img src="apercu_coloriages_gratuits.jpg" alt="Fiche de coloriage Les FILOOS : invente-moi un nom" loading="lazy" width="620" height="877" /></div>
+            <div>
+              <span class="meta">9 fiches · PDF A4</span>
+              <h3>Mes coloriages Les FILOOS</h3>
+              <p>Invente un nom à ton Filoo, colorie-le et retrouve ses jumeaux. Avec de grands dessins aux traits épais pour les plus petits.</p>
+              <a href="coloriages_gratuits_filoos.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
+            </div>
+          </article>
+          <article class="free reveal">
+            <div class="thumb"><img src="apercu_invente_ton_filoo.jpg" alt="Fiche Invente ton Filoo" loading="lazy" width="620" height="877" /></div>
+            <div>
+              <span class="meta">Atelier créatif · PDF A4</span>
+              <h3>Invente ton Filoo</h3>
+              <p>Les yeux sont déjà là : dessine la tête de ta propre créature, colorie-la et donne-lui un nom.</p>
+              <a href="invente_ton_filoo_A4.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block sand" id="affiches">
       <div class="wrap">
         <div class="feature reveal">
           <img src="magicien_mockup.jpg" alt="Affiche du Filoo magicien encadrée sur un bureau avec des bougies" loading="lazy" width="667" height="1000" />
@@ -331,6 +375,7 @@
           <div><span class="eyebrow">Déco murale</span><h2>Avis de recherche</h2></div>
           <p>Des affiches pleines d'humour pour le salon, le bureau, la cuisine ou la chambre.</p>
         </div>
+        <p class="swipe">Fais glisser pour voir toutes les affiches →</p>
         <div class="posters">
           <article class="poster reveal"><img src="wanted_frite_redbubble.jpg" alt="Affiche Wanted Frite" loading="lazy" width="750" height="1000" /><h3>La Frite</h3></article>
           <article class="poster reveal"><img src="wanted_abeille_redbubble.jpg" alt="Affiche Wanted Abeille" loading="lazy" width="750" height="1000" /><h3>L'Abeille</h3></article>
@@ -352,7 +397,7 @@
       </div>
     </section>
 
-    <section class="block sand" id="livres">
+    <section class="block" id="livres">
       <div class="wrap">
         <div class="head reveal">
           <div><span class="eyebrow">Papeterie</span><h2>Cahiers &amp; livres</h2></div>
@@ -391,49 +436,16 @@
       </div>
     </section>
 
-    <section class="block" id="gratuit">
-      <div class="wrap">
-        <div class="head reveal">
-          <div><span class="eyebrow">À imprimer gratuitement</span><h2>Coloriages gratuits</h2></div>
-          <p>Télécharge, imprime et colorie. De nouvelles pages arrivent régulièrement.</p>
-        </div>
-        <div class="freebies">
-          <article class="free reveal">
-            <div class="thumb"><img src="apercu_coloriages_gratuits.jpg" alt="Fiche de coloriage Les FILOOS : invente-moi un nom" loading="lazy" width="620" height="877" /></div>
-            <div>
-              <span class="meta">9 fiches · PDF A4</span>
-              <h3>Mes coloriages Les FILOOS</h3>
-              <p>Invente un nom à ton Filoo, colorie-le et retrouve ses jumeaux. Avec de grands dessins aux traits épais pour les plus petits.</p>
-              <a href="coloriages_gratuits_filoos.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
-            </div>
-          </article>
-          <article class="free reveal">
-            <div class="thumb"><img src="apercu_invente_ton_filoo.jpg" alt="Fiche Invente ton Filoo" loading="lazy" width="620" height="877" /></div>
-            <div>
-              <span class="meta">Atelier créatif · PDF A4</span>
-              <h3>Invente ton Filoo</h3>
-              <p>Les yeux sont déjà là : dessine la tête de ta propre créature, colorie-la et donne-lui un nom.</p>
-              <a href="invente_ton_filoo_A4.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="jeu">
+    <section class="block slim" id="jeu">
       <div class="wrap">
         <div class="game reveal">
+          <div class="g-img" aria-hidden="true"><img src="magicien.png" alt="" loading="lazy" width="800" height="800" /><img src="frite.png" alt="" loading="lazy" width="800" height="800" /></div>
           <div>
             <span class="eyebrow">Bientôt disponible</span>
             <h2>Le jeu de cartes des FILOOS™</h2>
-            <p>Il arrive très vite ! Tu pourras affronter l'ordinateur sur trois niveaux ou défier tes amis à distance avec un simple code secret. Rapide, malin et plein de rebondissements.</p>
-            <ul class="perks"><li>Solo contre l'ordi</li><li>Duel entre amis</li><li>Dans le navigateur</li></ul>
-            <span class="btn btn-yellow" aria-disabled="true">Bientôt disponible</span>
+            <p>Affronte l'ordinateur ou défie tes amis à distance, directement dans ton navigateur.</p>
           </div>
-          <div class="cards" aria-hidden="true">
-            <div class="pcard a"><img src="magicien.png" alt="" loading="lazy" width="800" height="800" /></div>
-            <div class="pcard b"><img src="frite.png" alt="" loading="lazy" width="800" height="800" /></div>
-          </div>
+          <span class="btn btn-yellow" aria-disabled="true">Bientôt</span>
         </div>
       </div>
     </section>
@@ -468,17 +480,15 @@
         <div>
           <span class="logo-box"><img src="logo.png" alt="Les FILOOS™" loading="lazy" width="600" height="239" /></span>
           <p>Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France.</p>
-          <!-- Remplace les # par les liens de tes pages -->
-          <div class="socials">
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.5-1.3 1.3-1.3H17V2h-2.6C11.8 2 11 3.6 11 5.9V8H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
-            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-1.8-2.5V9.7a5.7 5.7 0 104.9 5.7V9a7.3 7.3 0 004.3 1.4V7.3a4.3 4.3 0 01-3.2-1.5z"/></svg></a>
-            <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 00-4.8 4.6c0 .9.3 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.2-2.7-2.2-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.7 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A10 10 0 1012 2z"/></svg></a>
+                    <div class="socials">
+            <a href="https://www.facebook.com/LesFiloos" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.5-1.3 1.3-1.3H17V2h-2.6C11.8 2 11 3.6 11 5.9V8H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
+            <a href="mailto:contact@lesfiloos.com" aria-label="Écrire à Les FILOOS par e-mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg></a>
+            <a href="https://www.pinterest.com/lesfiloos" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.8 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 00-4.8 4.6c0 .9.3 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.4-.7-2.2-2.7-2.2-4.3 0-3.5 2.5-6.7 7.3-6.7 3.8 0 6.8 2.7 6.8 6.4 0 3.8-2.4 6.9-5.7 6.9-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A10 10 0 1012 2z"/></svg></a>
           </div>
         </div>
         <div>
           <h4>Navigation</h4>
-          <ul><li><a href="#creatures">Créatures</a></li><li><a href="#affiches">Affiches</a></li><li><a href="#livres">Livres</a></li><li><a href="#gratuit">Coloriages gratuits</a></li><li><a href="#jeu">Jeu de cartes</a></li></ul>
+          <ul><li><a href="#creatures">Créatures</a></li><li><a href="#gratuit">Coloriages gratuits</a></li><li><a href="#affiches">Affiches</a></li><li><a href="#livres">Livres</a></li><li><a href="#jeu">Jeu de cartes</a></li></ul>
         </div>
         <div>
           <h4>Boutiques</h4>
@@ -488,6 +498,8 @@
       <div class="fbottom"><span>© 2026 Les FILOOS™. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales</a> · Imaginé et dessiné en France</span></div>
     </div>
   </footer>
+
+  <button class="totop" id="totop" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
   <script>
     // Menu mobile
@@ -500,6 +512,11 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
     }));
+
+    // Bouton retour en haut
+    const totop = document.getElementById('totop');
+    addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 1200), { passive: true });
+    totop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
     // Apparition douce au défilement
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
