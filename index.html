@@ -70,6 +70,21 @@
    "publisher": {
     "@id": "https://lesfiloos.com/#marque"
    }
+  },
+  {
+   "@type": "Book",
+   "name": "Les FILOOS – Mon carnet de dessin",
+   "author": {
+    "@id": "https://lesfiloos.com/#marque"
+   },
+   "inLanguage": "fr",
+   "image": "https://lesfiloos.com/carnet_dessin_lion_mockup.jpg",
+   "description": "Carnet de dessin pour enfants dès 3 ans : 100 pages grand format pour dessiner et colorier.",
+   "url": "https://lesfiloos.com/boutique/carnet-de-dessin-les-filoos.html",
+   "sameAs": "https://www.amazon.fr/dp/B0HS4YQR35",
+   "publisher": {
+    "@id": "https://lesfiloos.com/#marque"
+   }
   }
  ]
 }
@@ -223,12 +238,12 @@
     .more{margin-top:54px;display:flex;justify-content:center}
 
     /* Livres */
-    .books{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .books{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
     .book{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
     .book .cover{display:grid;place-items:center;padding:48px;min-height:420px;background:var(--sand)}
     .book .cover img{max-height:340px;width:auto;border-radius:8px;box-shadow:0 22px 44px rgba(60,40,10,.22);transition:transform .45s}
     .book:hover .cover img{transform:translateY(-6px) rotate(-1.5deg)}
-    .book .body{padding:36px 38px 40px;display:flex;flex-direction:column;gap:14px;flex:1}
+    .book .body{padding:30px 28px 34px;display:flex;flex-direction:column;gap:14px;flex:1}
     .book h3{font-size:1.65rem}
     .book p{color:var(--soft);font-weight:600}
     .points{list-style:none;display:grid;gap:10px;margin:6px 0 10px}
@@ -443,6 +458,7 @@
           <a href="coloriages/coloriage-robot-astronaute-kawaii.html" class="creature reveal" style="--bg:#DCEEFB"><span class="badge">Nouveau</span><img src="images/filoos/filoo-robot-astronaute.webp" alt="Le Filoo Robot astronaute, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Robot astronaute</h3><p>Antennes en l'air, il rêve de danser sur la Lune.</p></a>
           <a href="coloriages/coloriage-sapin-de-noel-kawaii.html" class="creature reveal" style="--bg:#DDF0DC"><span class="badge">Nouveau</span><img src="images/filoos/filoo-sapin-de-noel.webp" alt="Le Filoo Sapin de Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Sapin de Noël</h3><p>Bandeau rouge et boules en boucles d'oreilles.</p></a>
           <a href="coloriages/coloriage-pere-noel.html" class="creature reveal" style="--bg:#FCE3E3"><span class="badge">Nouveau</span><img src="images/filoos/filoo-pere-noel.webp" alt="Le Filoo Père Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Père Noël</h3><p>Sa liste de cadeaux est plus longue que sa barbe.</p></a>
+          <a href="coloriages/coloriage-paon.html" class="creature reveal" style="--bg:#DDF3EE"><span class="badge">Nouveau</span><img src="images/filoos/filoo-paon.webp" alt="Le Filoo Paon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Paon</h3><p>Il fait la roue dès qu'on sort l'appareil photo.</p></a>
         </div>
       </div>
     </section>
@@ -461,7 +477,7 @@
               <h3>Mes coloriages Les FILOOS</h3>
               <p>Un pack de 9 fiches à imprimer : invente un nom à ton Filoo, colorie-le et retrouve ses jumeaux. De grands dessins aux traits épais, parfaits pour les petites mains, à la maison comme en classe.</p>
               <a href="coloriages_gratuits_filoos.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
-              <a href="coloriages.html" class="btn btn-line">Voir les 14 coloriages</a>
+              <a href="coloriages.html" class="btn btn-line">Voir les 15 coloriages</a>
             </div>
           </article>
         </div>
@@ -521,6 +537,15 @@
               <p>Le carnet de cuisine à remplir soi-même : tes plats préférés, tes secrets de chef et une note gourmande de 1 à 5 frites.</p>
               <ul class="points"><li>Notation exclusive de 1 à 5 frites</li><li>Fiches claires : ingrédients, étapes, astuces</li><li>Idée cadeau pour tous les gourmands</li></ul>
               <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://amzn.eu/d/0eixgVoC" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-recettes-les-filoos.html" class="btn btn-line">En savoir plus</a></div>
+            </div>
+          </article>
+          <article class="book reveal">
+            <div class="cover photo"><img src="carnet_dessin_lion_mockup.webp" alt="Mon carnet de dessin Les FILOOS avec le Filoo lion dans la savane" loading="lazy" width="1200" height="896" /></div>
+            <div class="body">
+              <h3>Mon carnet de dessin</h3>
+              <p>Un grand carnet de 100 pages pour dessiner et colorier tout ce qui passe par la tête, avec le Filoo lion en couverture. Pour les artistes dès 3 ans.</p>
+              <ul class="points"><li>100 pages grand format</li><li>21,6 × 27,9 cm, couverture mate</li><li>Idée cadeau pour les petits artistes</li></ul>
+              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://www.amazon.fr/dp/B0HS4YQR35" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-dessin-les-filoos.html" class="btn btn-line">En savoir plus</a></div>
             </div>
           </article>
         </div>

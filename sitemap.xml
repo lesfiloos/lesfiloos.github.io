@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://lesfiloos.com/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://lesfiloos.com/coloriages.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://lesfiloos.com/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://lesfiloos.com/coloriages.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://lesfiloos.com/boutique.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://lesfiloos.com/boutique/livre-de-coloriage-les-filoos.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://lesfiloos.com/livre_coloriage_mockup.webp</image:loc></image:image></url>
-  <url><loc>https://lesfiloos.com/boutique/carnet-de-recettes-les-filoos.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://lesfiloos.com/carnet_recettes_mockup.webp</image:loc></image:image></url>
+  <url><loc>https://lesfiloos.com/boutique/carnet-de-recettes-les-filoos.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://lesfiloos.com/carnet_recettes_mockup.webp</image:loc></image:image></url>
+  <url><loc>https://lesfiloos.com/boutique/carnet-de-dessin-les-filoos.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><image:image><image:loc>https://lesfiloos.com/carnet_dessin_lion_mockup.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/coloriages/coloriage-frite-kawaii.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-frite-kawaii.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/coloriages/coloriage-abeille-kawaii.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-abeille-kawaii.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/coloriages/coloriage-magicien-kawaii.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-magicien-kawaii.webp</image:loc></image:image></url>
@@ -19,5 +20,6 @@
   <url><loc>https://lesfiloos.com/coloriages/coloriage-robot-astronaute-kawaii.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-robot-astronaute-kawaii.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/coloriages/coloriage-sapin-de-noel-kawaii.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-sapin-de-noel-kawaii.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/coloriages/coloriage-pere-noel.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-pere-noel.webp</image:loc></image:image></url>
+  <url><loc>https://lesfiloos.com/coloriages/coloriage-paon.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><image:image><image:loc>https://lesfiloos.com/coloriages/img/coloriage-paon.webp</image:loc></image:image></url>
   <url><loc>https://lesfiloos.com/mentions-legales.html</loc><lastmod>2026-12-08</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
