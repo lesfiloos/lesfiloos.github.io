@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coloriages gratuits & illustrations jeunesse – Les FILOOS™</title>
-  <meta name="description" content="Les FILOOS™, créatures rigolotes aux grands yeux imaginées et dessinées en France : coloriages gratuits à imprimer, livre de coloriage enfant dès 3 ans, affiches, carnets et vêtements." />
+  <meta name="description" content="Les FILOOS™, une drôle de bande aux grands yeux : jeu de lettres et coloriages gratuits à imprimer, livres de coloriage pour enfants, affiches, carnets et vêtements." />
   <meta property="og:title" content="Les FILOOS™ – Coloriages gratuits, affiches et vêtements illustrés" />
   <meta property="og:site_name" content="Les FILOOS™" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:description" content="Affiches, livres de coloriage, vêtements et coloriages gratuits. Imaginé et dessiné en France." />
+  <meta property="og:description" content="Jeu de lettres et coloriages gratuits avec Les FILOOS™, la drôle de bande aux grands yeux." />
   <meta property="og:image" content="https://lesfiloos.com/wanted_frite_redbubble.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lesfiloos.com/" />
@@ -325,6 +325,27 @@
     /* Animations */
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
     .reveal.on{opacity:1;transform:none}
+
+    .play{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center;background:var(--ink);color:#fff;border-radius:32px;padding:44px 44px 44px 52px;overflow:hidden;position:relative}
+    .play::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--purple);filter:blur(120px);opacity:.5;left:-120px;top:-220px}
+    .play>*{position:relative}
+    .play .eyebrow{color:var(--yellow)}
+    .play h2{font-size:clamp(2rem,3.6vw,3rem);margin:10px 0 12px;color:#fff}
+    .play p{opacity:.82;font-weight:600;font-size:1.06rem;max-width:46ch}
+    .play-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 26px}
+    .play-tags li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-weight:800;font-size:.88rem}
+    .play-img{display:block;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35);transform:rotate(1.5deg);transition:transform .35s}
+    .play-img:hover{transform:rotate(0) scale(1.02)}
+    .play-img img{display:block;width:100%;height:auto}
+    .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .mini{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 12px 10px;text-align:center;transition:transform .25s,box-shadow .25s}
+    .mini:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 28px -16px rgba(60,40,10,.35)}
+    .mini img{width:100%;height:auto;border-radius:10px;background:#fff;display:block}
+    .mini span{display:block;font-family:var(--f-title);font-weight:600;margin-top:8px}
+    .minis-more{text-align:center;margin:26px 0 40px}
+    .via{font-size:.82rem;font-weight:700;color:var(--soft);margin-top:10px}
+    .more{flex-wrap:wrap}.more .via{flex-basis:100%;text-align:center;margin-top:10px}
+    @media (max-width:900px){.play{grid-template-columns:1fr;padding:32px 24px;gap:28px;text-align:center}.play p{margin:0 auto}.play-tags{justify-content:center}.minis{grid-template-columns:repeat(2,1fr);gap:12px}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
     /* Tablette / téléphone */
@@ -394,16 +415,16 @@
       <a href="#accueil" class="brand" aria-label="Accueil Les FILOOS"><img src="logo.webp" alt="Les FILOOS™" width="600" height="239" /></a>
       <nav aria-label="Navigation principale">
         <ul class="menu" id="menu">
+          <li><a href="jeux/mot-secret.html">Jeu</a></li>
           <li><a href="#creatures">Créatures</a></li>
           <li><a href="coloriages.html">Coloriages Gratuits</a></li>
-          <li><a href="#affiches">Affiches</a></li>
           <li><a href="#livres">Livres</a></li>
-          <li><a href="#jeu">Jeu</a></li>
+          <li><a href="#affiches">Affiches</a></li>
           <li><a href="#boutiques">Boutiques</a></li>
         </ul>
       </nav>
       <div class="nav-right">
-        <a href="boutique.html" class="btn btn-dark">Boutique</a>
+        <a href="boutique.html" class="btn btn-line">Boutique</a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
@@ -414,16 +435,16 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="reveal">
-          <span class="eyebrow">Coloriages · Affiches · Vêtements</span>
+          <span class="eyebrow">Jeux et coloriages gratuits</span>
           <h1>Des petites créatures aux <em>grands yeux</em>.</h1>
-          <p class="lead">Les FILOOS™, ce sont des bouilles rigolotes à retrouver en coloriages gratuits à imprimer, en livre de coloriage pour enfants, en affiches et sur des vêtements.</p>
+          <p class="lead">Une drôle de bande aux grands yeux, qui n'attend que toi pour jouer, colorier et rigoler.</p>
           <div class="hero-btns">
-            <a href="boutique.html" class="btn btn-dark">Explorer la boutique <span class="arrow">→</span></a>
-            <a href="#creatures" class="btn btn-line">Rencontrer la bande</a>
+            <a href="jeux/mot-secret.html" class="btn btn-yellow">Jouer au mot secret <span class="arrow">→</span></a>
+            <a href="coloriages.html" class="btn btn-line">Coloriages gratuits</a>
           </div>
           <div class="facts">
-            <div><b><span class="fr" aria-hidden="true"></span>Créé en France</b>imaginé et dessiné à la main</div>
-            <div><b>Créatures originales</b>une bande unique, pleine de caractère</div>
+            <div><b>100 % gratuit</b>jeu et coloriages, sans inscription</div>
+            <div><b>Une bande unique</b>chacun a sa bouille et son caractère</div>
           </div>
         </div>
         <div class="stage reveal">
@@ -436,29 +457,43 @@
       </div>
     </section>
 
+    <section class="block" id="jeu">
+      <div class="wrap">
+        <div class="play reveal">
+          <div class="play-txt">
+            <span class="eyebrow">Nouveau jeu gratuit</span>
+            <h2>Le mot secret des FILOOS</h2>
+            <p>Trouve le mot lettre par lettre avant que le Filoo perde toutes ses couleurs&nbsp;! Des mots de tous les jours, 12 thèmes et 3 niveaux, pour les petits comme pour les grands.</p>
+            <ul class="play-tags"><li>Gratuit</li><li>Sans inscription</li><li>Classement des régions</li></ul>
+            <a href="jeux/mot-secret.html" class="btn btn-yellow">Jouer maintenant <span class="arrow">→</span></a>
+          </div>
+          <a class="play-img" href="jeux/mot-secret.html" tabindex="-1" aria-hidden="true"><img src="images/accueil-jeu.webp" alt="" loading="lazy" width="800" height="644" /></a>
+        </div>
+      </div>
+    </section>
+
     <section class="block sand" id="creatures">
       <div class="wrap">
         <div class="head reveal">
           <div><span class="eyebrow">La bande</span><h2>Les créatures</h2></div>
-          <div class="head-r"><p>Chacune a sa bouille et son caractère. Retrouve-les sur nos tabliers, sweats, stickers, affiches et carnets.</p><div class="arrows" data-for="creatures"><button class="arw prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arw next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+          <div class="head-r"><p>Chacune a sa bouille et son caractère. Clique sur un Filoo pour découvrir son histoire et son coloriage gratuit.</p><div class="arrows" data-for="creatures"><button class="arw prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arw next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
         </div>
         <p class="swipe">Fais glisser pour voir toute la bande →</p>
         <div class="creatures track" id="creatures-track">
+          <a href="coloriages/coloriage-pere-noel.html" class="creature reveal" style="--bg:#FCE3E3"><span class="badge">Nouveau</span><img src="images/filoos/filoo-pere-noel.webp" alt="Le Filoo Père Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Père Noël</h3><p>Sa liste de cadeaux est plus longue que sa barbe.</p></a>
+          <a href="coloriages/coloriage-sapin-de-noel-kawaii.html" class="creature reveal" style="--bg:#DDF0DC"><span class="badge">Nouveau</span><img src="images/filoos/filoo-sapin-de-noel.webp" alt="Le Filoo Sapin de Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Sapin de Noël</h3><p>Bandeau rouge et boules en boucles d'oreilles.</p></a>
+          <a href="coloriages/coloriage-paon.html" class="creature reveal" style="--bg:#DDF3EE"><span class="badge">Nouveau</span><img src="images/filoos/filoo-paon.webp" alt="Le Filoo Paon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Paon</h3><p>Il fait la roue dès qu'on sort l'appareil photo.</p></a>
+          <a href="coloriages/coloriage-magicien-kawaii.html" class="creature reveal" style="--bg:#E6DEFF"><img src="images/filoos/filoo-magicien.webp" alt="Le Filoo Magicien, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Magicien</h3><p>Spécialiste des tours farfelus.</p></a>
+          <a href="coloriages/coloriage-pharaon-kawaii.html" class="creature reveal" style="--bg:#FFF1C7"><img src="images/filoos/filoo-pharaon.webp" alt="Le Filoo Pharaon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Pharaon</h3><p>Roi d'Égypte… et champion de cache-cache dans les pyramides.</p></a>
           <a href="coloriages/coloriage-frite-kawaii.html" class="creature reveal" style="--bg:#FFE1DC"><img src="images/filoos/filoo-frite.webp" alt="Le Filoo Frite, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Frite</h3><p>Croustillante et toujours prête pour la fête.</p></a>
+          <a href="coloriages/coloriage-robot-astronaute-kawaii.html" class="creature reveal" style="--bg:#DCEEFB"><img src="images/filoos/filoo-robot-astronaute.webp" alt="Le Filoo Robot astronaute, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Robot astronaute</h3><p>Antennes en l'air, il rêve de danser sur la Lune.</p></a>
+          <a href="coloriages/coloriage-ninja-kawaii.html" class="creature reveal" style="--bg:#DDE3F7"><img src="images/filoos/filoo-ninja.webp" alt="Le Filoo Ninja, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Ninja</h3><p>Discret comme une ombre… sauf quand il éternue.</p></a>
+          <a href="coloriages/coloriage-champignon-kawaii.html" class="creature reveal" style="--bg:#FFE4D6"><img src="images/filoos/filoo-champignon.webp" alt="Le Filoo Champignon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Champignon</h3><p>Il pousse toujours là où on ne l'attend pas.</p></a>
           <a href="coloriages/coloriage-abeille-kawaii.html" class="creature reveal" style="--bg:#FFF0BC"><img src="images/filoos/filoo-abeille.webp" alt="Le Filoo Abeille, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Abeille</h3><p>Toujours à fond pour récolter la bonne humeur.</p></a>
-          <a href="coloriages/coloriage-magicien-kawaii.html" class="creature reveal" style="--bg:#E6DEFF"><span class="badge">Nouveau</span><img src="images/filoos/filoo-magicien.webp" alt="Le Filoo Magicien, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Magicien</h3><p>Spécialiste des tours farfelus.</p></a>
           <a href="coloriages/coloriage-crabe-kawaii.html" class="creature reveal" style="--bg:#FFDCCB"><img src="images/filoos/filoo-crabe.webp" alt="Le Filoo Crabe, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Crabe</h3><p>Il marche de travers mais garde le sourire.</p></a>
-          <a href="coloriages/coloriage-bonhomme-de-neige-kawaii.html" class="creature reveal" style="--bg:#DCEFFC"><img src="images/filoos/filoo-bonhomme-de-neige.webp" alt="Le Filoo Bonhomme de neige, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Bonhomme de neige</h3><p>Frais comme un gardon, même en été.</p></a>
           <a href="coloriages/coloriage-poireau-kawaii.html" class="creature reveal" style="--bg:#DCF3E1"><img src="images/filoos/filoo-poireau.webp" alt="Le Filoo Poireau, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Poireau</h3><p>La star vitaminée du potager.</p></a>
           <a href="coloriages/coloriage-renne-kawaii.html" class="creature reveal" style="--bg:#F1E4D6"><img src="images/filoos/filoo-renne.webp" alt="Le Filoo Renne, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Renne</h3><p>Toujours partant pour livrer des cadeaux.</p></a>
-          <a href="coloriages/coloriage-sous-marin-kawaii.html" class="creature reveal" style="--bg:#D6EEF2"><img src="images/filoos/filoo-sous-marin.webp" alt="Le Filoo Sous-marin, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Sous-marin</h3><p>Cap sur les profondeurs, périscope ouvert.</p></a>
-          <a href="coloriages/coloriage-champignon-kawaii.html" class="creature reveal" style="--bg:#FFE4D6"><span class="badge">Nouveau</span><img src="images/filoos/filoo-champignon.webp" alt="Le Filoo Champignon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Champignon</h3><p>Il pousse toujours là où on ne l'attend pas.</p></a>
-          <a href="coloriages/coloriage-ninja-kawaii.html" class="creature reveal" style="--bg:#DDE3F7"><span class="badge">Nouveau</span><img src="images/filoos/filoo-ninja.webp" alt="Le Filoo Ninja, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Ninja</h3><p>Discret comme une ombre… sauf quand il éternue.</p></a>
-          <a href="coloriages/coloriage-pharaon-kawaii.html" class="creature reveal" style="--bg:#FFF1C7"><span class="badge">Nouveau</span><img src="images/filoos/filoo-pharaon.webp" alt="Le Filoo Pharaon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Pharaon</h3><p>Roi d'Égypte… et champion de cache-cache dans les pyramides.</p></a>
-          <a href="coloriages/coloriage-robot-astronaute-kawaii.html" class="creature reveal" style="--bg:#DCEEFB"><span class="badge">Nouveau</span><img src="images/filoos/filoo-robot-astronaute.webp" alt="Le Filoo Robot astronaute, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Robot astronaute</h3><p>Antennes en l'air, il rêve de danser sur la Lune.</p></a>
-          <a href="coloriages/coloriage-sapin-de-noel-kawaii.html" class="creature reveal" style="--bg:#DDF0DC"><span class="badge">Nouveau</span><img src="images/filoos/filoo-sapin-de-noel.webp" alt="Le Filoo Sapin de Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Sapin de Noël</h3><p>Bandeau rouge et boules en boucles d'oreilles.</p></a>
-          <a href="coloriages/coloriage-pere-noel.html" class="creature reveal" style="--bg:#FCE3E3"><span class="badge">Nouveau</span><img src="images/filoos/filoo-pere-noel.webp" alt="Le Filoo Père Noël, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Père Noël</h3><p>Sa liste de cadeaux est plus longue que sa barbe.</p></a>
-          <a href="coloriages/coloriage-paon.html" class="creature reveal" style="--bg:#DDF3EE"><span class="badge">Nouveau</span><img src="images/filoos/filoo-paon.webp" alt="Le Filoo Paon, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Paon</h3><p>Il fait la roue dès qu'on sort l'appareil photo.</p></a>
+          <a href="coloriages/coloriage-bonhomme-de-neige-kawaii.html" class="creature reveal" style="--bg:#DCEFFC"><img src="images/filoos/filoo-bonhomme-de-neige.webp" alt="Le Filoo Bonhomme de neige, créature kawaii aux grands yeux à colorier" loading="lazy" width="800" height="800" /><h3>Bonhomme de neige</h3><p>Frais comme un gardon, même en été.</p></a>
         </div>
       </div>
     </section>
@@ -469,17 +504,67 @@
           <div><span class="eyebrow">À imprimer gratuitement</span><h2>Coloriages gratuits</h2></div>
           <p>Télécharge, imprime et colorie. De nouvelles pages arrivent régulièrement.</p>
         </div>
+        <div class="minis"><a class="mini reveal" href="coloriages/coloriage-pere-noel.html"><img src="images/mini/coloriage-pere-noel.webp" alt="Coloriage du Filoo Père Noël à imprimer" loading="lazy" width="360" height="360" /><span>Père Noël</span></a><a class="mini reveal" href="coloriages/coloriage-sapin-de-noel-kawaii.html"><img src="images/mini/coloriage-sapin-de-noel-kawaii.webp" alt="Coloriage du Filoo Sapin de Noël à imprimer" loading="lazy" width="360" height="360" /><span>Sapin de Noël</span></a><a class="mini reveal" href="coloriages/coloriage-paon.html"><img src="images/mini/coloriage-paon.webp" alt="Coloriage du Filoo Paon à imprimer" loading="lazy" width="360" height="360" /><span>Paon</span></a><a class="mini reveal" href="coloriages/coloriage-magicien-kawaii.html"><img src="images/mini/coloriage-magicien-kawaii.webp" alt="Coloriage du Filoo Magicien à imprimer" loading="lazy" width="360" height="360" /><span>Magicien</span></a><a class="mini reveal" href="coloriages/coloriage-pharaon-kawaii.html"><img src="images/mini/coloriage-pharaon-kawaii.webp" alt="Coloriage du Filoo Pharaon à imprimer" loading="lazy" width="360" height="360" /><span>Pharaon</span></a><a class="mini reveal" href="coloriages/coloriage-frite-kawaii.html"><img src="images/mini/coloriage-frite-kawaii.webp" alt="Coloriage du Filoo Frite à imprimer" loading="lazy" width="360" height="360" /><span>Frite</span></a><a class="mini reveal" href="coloriages/coloriage-robot-astronaute-kawaii.html"><img src="images/mini/coloriage-robot-astronaute-kawaii.webp" alt="Coloriage du Filoo Robot astronaute à imprimer" loading="lazy" width="360" height="360" /><span>Robot astronaute</span></a><a class="mini reveal" href="coloriages/coloriage-ninja-kawaii.html"><img src="images/mini/coloriage-ninja-kawaii.webp" alt="Coloriage du Filoo Ninja à imprimer" loading="lazy" width="360" height="360" /><span>Ninja</span></a></div>
+        <div class="minis-more reveal"><a href="coloriages.html" class="btn btn-dark">Voir tous les coloriages <span class="arrow">→</span></a></div>
         <div class="freebies one">
           <article class="free reveal">
             <div class="thumb"><img src="apercu_coloriages_gratuits.webp" alt="Fiche de coloriage Les FILOOS : invente-moi un nom" loading="lazy" width="620" height="877" /></div>
             <div>
-              <span class="meta">9 fiches · PDF A4</span>
+              <span class="meta">Pack à télécharger · 9 fiches · PDF A4</span>
               <h3>Mes coloriages Les FILOOS</h3>
               <p>Un pack de 9 fiches à imprimer : invente un nom à ton Filoo, colorie-le et retrouve ses jumeaux. De grands dessins aux traits épais, parfaits pour les petites mains, à la maison comme en classe.</p>
               <a href="coloriages_gratuits_filoos.pdf" download class="btn btn-dark">Télécharger <span class="arrow">→</span></a>
-              <a href="coloriages.html" class="btn btn-line">Voir les 15 coloriages</a>
+              
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="livres">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><span class="eyebrow">Papeterie</span><h2>Cahiers &amp; livres</h2></div>
+          <p>Pour colorier, dessiner, inventer des noms aux créatures ou noter ses meilleures recettes en famille.</p>
+        </div>
+        <div class="books">
+          <article class="book reveal">
+            <div class="cover photo"><img src="livre_coloriage_mockup.webp" alt="Livre de coloriage Les FILOOS Vol. 1 sur un bureau avec des crayons" loading="lazy" width="738" height="1100" /></div>
+            <div class="body">
+              <h3>Livre de coloriage Vol. 1</h3>
+              <p>Des créatures à colorier et des mini-jeux, aux contours épais pensés pour les petites mains dès 3 ans. À chacun d'inventer le nom de ses créatures.</p>
+              <ul class="points"><li>Grands dessins imprimés au recto seul</li><li>Éditions de saison et classiques</li><li>Motricité fine et imagination</li></ul>
+              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://amzn.eu/d/0caJP4HR" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/livre-de-coloriage-les-filoos.html" class="btn btn-line">En savoir plus</a></div><p class="via">Livre imprimé et livré par Amazon</p>
+            </div>
+          </article>
+          <article class="book reveal">
+            <div class="cover photo"><img src="carnet_recettes_mockup.webp" alt="Le carnet de recettes Les FILOOS posé sur une table de cuisine avec des frites" loading="lazy" width="1200" height="896" /></div>
+            <div class="body">
+              <h3>Mes recettes à croquer</h3>
+              <p>Le carnet de cuisine à remplir soi-même : tes plats préférés, tes secrets de chef et une note gourmande de 1 à 5 frites.</p>
+              <ul class="points"><li>Notation exclusive de 1 à 5 frites</li><li>Fiches claires : ingrédients, étapes, astuces</li><li>Idée cadeau pour tous les gourmands</li></ul>
+              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://amzn.eu/d/0eixgVoC" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-recettes-les-filoos.html" class="btn btn-line">En savoir plus</a></div><p class="via">Livre imprimé et livré par Amazon</p>
+            </div>
+          </article>
+          <article class="book reveal">
+            <div class="cover photo"><img src="carnet_dessin_lion_mockup.webp" alt="Mon carnet de dessin Les FILOOS avec le Filoo lion dans la savane" loading="lazy" width="1200" height="896" /></div>
+            <div class="body">
+              <h3>Mon carnet de dessin</h3>
+              <p>Un grand carnet de 100 pages pour dessiner et colorier tout ce qui passe par la tête, avec le Filoo lion en couverture. Pour les artistes dès 3 ans.</p>
+              <ul class="points"><li>100 pages grand format</li><li>21,6 × 27,9 cm, couverture mate</li><li>Idée cadeau pour les petits artistes</li></ul>
+              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://www.amazon.fr/dp/B0HS4YQR35" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-dessin-les-filoos.html" class="btn btn-line">En savoir plus</a></div><p class="via">Livre imprimé et livré par Amazon</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sub reveal">
+          <div><span class="eyebrow">Cahiers à spirale</span><h3>Une créature, un décor</h3></div>
+          <p>120 pages, couverture rigide et spirale métal.</p>
+        </div>
+        <div class="notebooks">
+          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_glace.webp" alt="Cahier à spirale Les FILOOS, la glace" loading="lazy" width="821" height="1100" /></div><h4>Le Glacier</h4><span>Rose, gourmand et tout doux</span></a>
+          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_cinema.webp" alt="Cahier à spirale Les FILOOS, le clap de cinéma" loading="lazy" width="821" height="1100" /></div><h4>Le Cinéma</h4><span>Silence, ça tourne</span></a>
+          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_citrouille_automne.webp" alt="Cahier à spirale Les FILOOS, la citrouille" loading="lazy" width="708" height="1000" /></div><h4>La Forêt d'automne</h4><span>Feuilles, champignons et citrouille</span></a>
         </div>
       </div>
     </section>
@@ -509,70 +594,8 @@
           <article class="poster reveal"><img src="wanted_sousmarin_redbubble.webp" alt="Affiche Wanted Sous-marin" loading="lazy" width="750" height="1000" /><h3>Le Sous-marin</h3></article>
           <a class="poster musee-item reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><span class="badge">Série musée</span><img src="tableau_poireau.webp" alt="Le Filoo poireau peint dans un portrait de fruits et légumes façon tableau ancien" loading="lazy" width="821" height="1100" /><h3>Le Poireau au musée</h3></a>
         </div>
-        <div class="more reveal"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" class="btn btn-line" target="_blank" rel="nofollow sponsored noopener">Toutes les affiches <span class="arrow">→</span></a></div>
+        <div class="more reveal"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" class="btn btn-line" target="_blank" rel="nofollow sponsored noopener">Toutes les affiches <span class="arrow">→</span></a><p class="via">Impression à la demande · livraison par Redbubble</p></div>
 
-      </div>
-    </section>
-
-    <section class="block" id="livres">
-      <div class="wrap">
-        <div class="head reveal">
-          <div><span class="eyebrow">Papeterie</span><h2>Cahiers &amp; livres</h2></div>
-          <p>Pour colorier, dessiner, inventer des noms aux créatures ou noter ses meilleures recettes en famille.</p>
-        </div>
-        <div class="books">
-          <article class="book reveal">
-            <div class="cover photo"><img src="livre_coloriage_mockup.webp" alt="Livre de coloriage Les FILOOS Vol. 1 sur un bureau avec des crayons" loading="lazy" width="738" height="1100" /></div>
-            <div class="body">
-              <h3>Livre de coloriage Vol. 1</h3>
-              <p>Des créatures à colorier et des mini-jeux, aux contours épais pensés pour les petites mains dès 3 ans. À chacun d'inventer le nom de ses créatures.</p>
-              <ul class="points"><li>Grands dessins imprimés au recto seul</li><li>Éditions de saison et classiques</li><li>Motricité fine et imagination</li></ul>
-              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://amzn.eu/d/0caJP4HR" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/livre-de-coloriage-les-filoos.html" class="btn btn-line">En savoir plus</a></div>
-            </div>
-          </article>
-          <article class="book reveal">
-            <div class="cover photo"><img src="carnet_recettes_mockup.webp" alt="Le carnet de recettes Les FILOOS posé sur une table de cuisine avec des frites" loading="lazy" width="1200" height="896" /></div>
-            <div class="body">
-              <h3>Mes recettes à croquer</h3>
-              <p>Le carnet de cuisine à remplir soi-même : tes plats préférés, tes secrets de chef et une note gourmande de 1 à 5 frites.</p>
-              <ul class="points"><li>Notation exclusive de 1 à 5 frites</li><li>Fiches claires : ingrédients, étapes, astuces</li><li>Idée cadeau pour tous les gourmands</li></ul>
-              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://amzn.eu/d/0eixgVoC" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-recettes-les-filoos.html" class="btn btn-line">En savoir plus</a></div>
-            </div>
-          </article>
-          <article class="book reveal">
-            <div class="cover photo"><img src="carnet_dessin_lion_mockup.webp" alt="Mon carnet de dessin Les FILOOS avec le Filoo lion dans la savane" loading="lazy" width="1200" height="896" /></div>
-            <div class="body">
-              <h3>Mon carnet de dessin</h3>
-              <p>Un grand carnet de 100 pages pour dessiner et colorier tout ce qui passe par la tête, avec le Filoo lion en couverture. Pour les artistes dès 3 ans.</p>
-              <ul class="points"><li>100 pages grand format</li><li>21,6 × 27,9 cm, couverture mate</li><li>Idée cadeau pour les petits artistes</li></ul>
-              <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://www.amazon.fr/dp/B0HS4YQR35" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon <span class="arrow">→</span></a><a href="boutique/carnet-de-dessin-les-filoos.html" class="btn btn-line">En savoir plus</a></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="sub reveal">
-          <div><span class="eyebrow">Cahiers à spirale</span><h3>Une créature, un décor</h3></div>
-          <p>120 pages, couverture rigide et spirale métal.</p>
-        </div>
-        <div class="notebooks">
-          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_glace.webp" alt="Cahier à spirale Les FILOOS, la glace" loading="lazy" width="821" height="1100" /></div><h4>Le Glacier</h4><span>Rose, gourmand et tout doux</span></a>
-          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_cinema.webp" alt="Cahier à spirale Les FILOOS, le clap de cinéma" loading="lazy" width="821" height="1100" /></div><h4>Le Cinéma</h4><span>Silence, ça tourne</span></a>
-          <a class="nb reveal" href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener"><div class="img"><img src="cahier_citrouille_automne.webp" alt="Cahier à spirale Les FILOOS, la citrouille" loading="lazy" width="708" height="1000" /></div><h4>La Forêt d'automne</h4><span>Feuilles, champignons et citrouille</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="block slim" id="jeu">
-      <div class="wrap">
-        <div class="game reveal">
-          <div class="g-img" aria-hidden="true"><img src="images/filoos/filoo-robot-astronaute.webp" alt="" loading="lazy" width="800" height="800" /><img src="frite.webp" alt="" loading="lazy" width="800" height="800" /></div>
-          <div>
-            <span class="eyebrow">Nouveau jeu gratuit</span>
-            <h2>Le mot secret des FILOOS</h2>
-            <p>Trouve le mot secret avant que le Filoo ne perde toutes ses couleurs ! 500 mots, 12 thèmes et 3 niveaux, dès 4 ans. Et bientôt : le jeu de cartes des FILOOS™.</p>
-          </div>
-          <a href="jeux/mot-secret.html" class="btn btn-yellow">Jouer <span class="arrow">→</span></a>
-        </div>
       </div>
     </section>
 
@@ -588,18 +611,30 @@
             <span class="tag">Spreadshop</span>
             <h3>Tabliers, sweats &amp; stickers</h3>
             <p>Tabliers de cuisine, sweat et tablier de Noël, stickers et magnets.</p>
-            <div class="row"><a href="boutique.html" class="btn btn-dark">Voir la boutique <span class="arrow">→</span></a></div>
+            <div class="row"><a href="boutique.html" class="btn btn-dark">Voir la boutique <span class="arrow">→</span></a></div><p class="via">Impression à la demande · livraison par Spreadshop</p>
           </div>
           <div class="shop s2 reveal">
             <img class="peek" src="abeille_aplat_5000.webp" alt="" loading="lazy" width="800" height="800" />
             <span class="tag">Redbubble</span>
             <h3>Affiches &amp; stickers</h3>
             <p>Avis de recherche, affiches, toiles, autocollants, coques et carnets.</p>
-            <div class="row"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir les affiches <span class="arrow">→</span></a></div>
+            <div class="row"><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" class="btn btn-dark" target="_blank" rel="nofollow sponsored noopener">Voir les affiches <span class="arrow">→</span></a></div><p class="via">Impression à la demande · livraison par Redbubble</p>
           </div>
         </div>
       </div>
     </section>
+
+
+
+
+
+
+
+
+
+
+
+
   </main>
 
   <footer class="footer">
@@ -607,7 +642,7 @@
       <div class="fgrid">
         <div>
           <span class="logo-box"><img src="logo.webp" alt="Les FILOOS™" loading="lazy" width="600" height="239" /></span>
-          <p>Des petites créatures rigolotes aux grands yeux, imaginées et dessinées en France.</p>
+          <p>Des petites créatures rigolotes aux grands yeux.</p>
                     <div class="socials">
             <a href="https://www.facebook.com/LesFiloos" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.5-1.3 1.3-1.3H17V2h-2.6C11.8 2 11 3.6 11 5.9V8H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
             <a href="mailto:contact@lesfiloos.com" aria-label="Écrire à Les FILOOS par e-mail"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.6 7l6.4 4.3L18.4 7H5.6z"/></svg></a>
@@ -623,7 +658,7 @@
           <ul><li><a href="boutique.html">Boutique officielle</a></li><li><a href="https://lesfiloos.myspreadshop.fr" target="_blank" rel="nofollow sponsored noopener">Spreadshop</a></li><li><a href="https://www.redbubble.com/fr/people/lesfiloos/shop" target="_blank" rel="nofollow sponsored noopener">Redbubble</a></li></ul>
         </div>
       </div>
-      <div class="fbottom"><span>© 2026 Les FILOOS™. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales</a> · Imaginé et dessiné en France</span></div>
+      <div class="fbottom"><span>© 2026 Les FILOOS™. Tous droits réservés.</span><span><a href="mentions-legales.html">Mentions légales</a></span></div>
     </div>
   </footer>
 
